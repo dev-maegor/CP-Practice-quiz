@@ -25,7 +25,7 @@
 - **Progress tracking** with accuracy stats, bookmarks, and review filters
 - **Search, shuffle, and module filters** to shape a practice session
 - **Dark and light themes**
-- Progress saved in your browser with local storage
+- Per-question answers, bookmarks, and revealed solutions saved in a first-party browser cookie
 
 ## 📚 What you'll practice
 
