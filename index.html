@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Competitive Programming (SCSET-3045) — 200-Question Interactive Quiz & Study App</title>
+  <title>Competitive Programming (SCSET-3045) — 275-Question Interactive Quiz & Study App</title>
   <meta name="theme-color" content="#020617" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -35,6 +36,109 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-slide { animation: fadeSlide 0.22s ease-out forwards; }
+
+    /* A quieter editorial study interface. Keep Tailwind for layout and behavior,
+       then give its utility classes a consistent surface and type treatment. */
+    :root { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    body {
+      --page: #f4f3ee;
+      --surface: #fffefa;
+      --surface-muted: #eeede6;
+      --line: #deddd4;
+      --ink: #202820;
+      --muted: #74796f;
+      --accent: #315c48;
+      --accent-soft: #e5eee7;
+      background: var(--page) !important;
+      color: var(--ink) !important;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.012em;
+    }
+    html.dark body {
+      --page: #141915;
+      --surface: #1c231e;
+      --surface-muted: #252d27;
+      --line: #343e36;
+      --ink: #e8e9df;
+      --muted: #a2aa9f;
+      --accent: #9aba9e;
+      --accent-soft: #26362b;
+    }
+    body.bg-slate-50, html.dark body.bg-slate-50 { background: var(--page) !important; }
+    body header { background: color-mix(in srgb, var(--page) 94%, transparent) !important; border-color: var(--line) !important; backdrop-filter: blur(14px); }
+    body header > div { max-width: 1440px; min-height: 76px; }
+    body header h1 { font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: clamp(1.2rem, 2vw, 1.55rem) !important; font-weight: 700 !important; letter-spacing: -0.065em; }
+    body header button, body button { letter-spacing: -0.01em; }
+    body > div.max-w-7xl, body > footer.max-w-7xl { width: 100%; max-width: 1440px; }
+    body > div.max-w-7xl { padding-top: 30px; }
+    body .bg-white, html.dark body .dark\:bg-slate-900 { background: var(--surface) !important; }
+    body .border-slate-200, html.dark body .dark\:border-slate-800 { border-color: var(--line) !important; }
+    body .bg-slate-50, body .bg-slate-100 { background: var(--surface-muted) !important; }
+    html.dark body .dark\:bg-slate-800, html.dark body .dark\:bg-slate-800\/80 { background: var(--surface-muted) !important; }
+    body .text-slate-900, body .text-slate-800, body .text-slate-700,
+    html.dark body .dark\:text-white, html.dark body .dark\:text-slate-100,
+    html.dark body .dark\:text-slate-200 { color: var(--ink) !important; }
+    body .text-slate-600, body .text-slate-500, body .text-slate-400,
+    html.dark body .dark\:text-slate-400, html.dark body .dark\:text-slate-300 { color: var(--muted) !important; }
+    body .text-indigo-600, body .text-indigo-700, html.dark body .dark\:text-indigo-400,
+    html.dark body .dark\:text-indigo-300 { color: var(--accent) !important; }
+    body .bg-indigo-600, body .hover\:bg-indigo-700:hover { background: #315c48 !important; }
+    html.dark body .bg-indigo-600, html.dark body .hover\:bg-indigo-700:hover { background: #486d53 !important; }
+    body .bg-indigo-50, body .bg-indigo-100 { background: var(--accent-soft) !important; }
+    html.dark body .dark\:bg-indigo-950\/50, html.dark body .dark\:bg-indigo-950\/60 { background: var(--accent-soft) !important; }
+    body .border-indigo-200, body .border-indigo-300, html.dark body .dark\:border-indigo-800 { border-color: #afc4b1 !important; }
+    html.dark body .dark\:border-indigo-800 { border-color: #48634c !important; }
+    body .rounded-2xl, body .rounded-xl { border-radius: 10px !important; }
+    body article { padding: clamp(20px, 3vw, 38px) !important; box-shadow: 0 1px 2px #17231908; }
+    body article h3 { font-size: clamp(1.12rem, 1.45vw, 1.42rem) !important; line-height: 1.5 !important; letter-spacing: -0.025em; max-width: 66ch; }
+    body article .grid > button { min-height: 54px; padding: 14px 16px !important; border-radius: 8px !important; }
+    body article .grid > button:hover { transform: translateX(2px); }
+    body article .grid > button > span:first-child { border-radius: 5px !important; }
+    body article .my-4.rounded-xl { border-radius: 8px !important; box-shadow: none !important; }
+    body aside > div { box-shadow: none !important; }
+    body #questionPalette button { min-width: 34px; min-height: 34px; padding: 0 7px !important; border-radius: 999px !important; white-space: nowrap; }
+    body input { min-height: 42px; }
+    body input:focus { --tw-ring-color: #78977b !important; border-color: #78977b !important; }
+    body footer > div { border-radius: 8px !important; }
+    body #starModal > div, body #resetModal > div { border-radius: 10px !important; }
+    body .progress-details { margin-bottom: 18px; }
+    body .progress-summary { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%; cursor: pointer; list-style: none; color: var(--muted); font-size: 12px; font-weight: 600; }
+    body .progress-summary::-webkit-details-marker { display: none; }
+    body .progress-summary::after { content: '+'; display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font-size: 15px; }
+    body .progress-details[open] .progress-summary::after { content: '−'; }
+    body .progress-summary #overallProgressText { color: var(--ink) !important; font-variant-numeric: tabular-nums; }
+    body .progress-summary .progress-track { width: clamp(72px, 12vw, 150px); height: 4px; overflow: hidden; border-radius: 99px; background: var(--surface-muted); }
+    body .progress-summary #overallProgressBar { display: block; height: 100%; border-radius: inherit; background: #63856a !important; }
+    body .progress-content { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    body .progress-content > div { min-height: 68px; padding: 12px 14px !important; border-radius: 8px !important; }
+    body .progress-content > div:last-child { grid-column: 1 / -1; min-height: 0; }
+    body .question-nav { box-shadow: none !important; }
+    body .question-nav-summary { list-style: none; cursor: pointer; }
+    body .question-nav-summary::-webkit-details-marker { display: none; }
+    body .question-nav-summary h2 { margin: 0; }
+    body .question-nav-chevron { color: var(--muted); font-size: 16px; line-height: 1; transition: transform .18s ease; }
+    body .question-nav[open] .question-nav-chevron { transform: rotate(180deg); }
+    body .question-nav:not([open]) .question-nav-summary { margin-bottom: 0 !important; }
+    @media (max-width: 640px) { body .progress-content { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) {
+      body #mainContentArea { min-width: 0; }
+      body aside > .question-nav { top: 94px !important; }
+      body #mainWorkspace:has(#questionNavDetails:not([open])) > aside { grid-column: span 1 / span 1; }
+      body #mainWorkspace:has(#questionNavDetails:not([open])) > #mainContentArea { grid-column: span 11 / span 11; }
+      body #questionNavDetails:not([open]) { width: 64px; padding: 12px !important; }
+      body #questionNavDetails:not([open]) .question-nav-summary { flex-direction: column; gap: 8px; }
+      body #questionNavDetails:not([open]) .question-nav-summary h2 { display: none; }
+      body #questionNavDetails:not([open]) .question-nav-summary > span { flex-direction: column; gap: 7px; }
+    }
+    @media (max-width: 767px) {
+      body header > div { min-height: 0; }
+      body header > div > div:last-child { align-items: flex-start; flex-direction: column; }
+      body header [role="group"] { max-width: 100%; overflow-x: auto; }
+      body header [role="group"] button { white-space: nowrap; }
+      body > div.max-w-7xl { padding-top: 20px; }
+      body #questionPalette { max-height: 230px; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -42,12 +146,9 @@
   <header class="sticky top-0 z-40 border-b border-slate-200 bg-slate-50/95 dark:border-slate-800 dark:bg-slate-950/95">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 shrink-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-mono text-sm font-semibold tracking-tight">
-          CP
-        </div>
         <div>
           <h1 class="text-base sm:text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">Competitive Programming</h1>
-          <p class="mt-0.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">SCSET-3045 <span aria-hidden="true" class="px-1">·</span> 200 practice questions</p>
+          <p class="mt-0.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">SCSET-3045 <span aria-hidden="true" class="px-1">·</span> 275 practice questions</p>
         </div>
       </div>
 
@@ -75,18 +176,14 @@
   <!-- Main Container -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5">
 
-    <!-- Stats & Progress Overview Bar -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 mb-6">
-      <div class="col-span-2 sm:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
-          <span class="text-slate-500 dark:text-slate-400">Overall Mastery</span>
-          <span id="overallProgressText" class="text-indigo-600 dark:text-indigo-400">0 / 200 Solved (0%)</span>
-        </div>
-        <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-          <div id="overallProgressBar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
-
+    <!-- Compact progress disclosure keeps practice as the main focus. -->
+    <details class="progress-details">
+      <summary class="progress-summary">
+        <span>Your progress</span>
+        <span id="overallProgressText">0 / 275 solved (0%)</span>
+        <span class="progress-track" aria-hidden="true"><span id="overallProgressBar" style="width: 0%"></span></span>
+      </summary>
+      <div class="progress-content">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col justify-center">
         <span class="text-[10px] uppercase tracking-[0.14em] font-semibold text-slate-500 dark:text-slate-400">Correct</span>
         <div class="flex items-baseline gap-1.5 mt-0.5">
@@ -116,24 +213,25 @@
           Reset Progress
         </button>
       </div>
-    </div>
+      </div>
+    </details>
 
     <!-- Module Tabs -->
     <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-4 custom-scrollbar">
       <button onclick="setModuleFilter('ALL')" data-mod="ALL" class="mod-tab shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800">
-        All Modules (200)
+        All Modules (275)
       </button>
       <button onclick="setModuleFilter('I')" data-mod="I" class="mod-tab shrink-0 px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400">
-        Module I: Complexity & Linear DS (50)
+        Module I: Complexity & Linear DS (80)
       </button>
       <button onclick="setModuleFilter('II')" data-mod="II" class="mod-tab shrink-0 px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400">
-        Module II: Trees & BSTs (50)
+        Module II: Trees & BSTs (68)
       </button>
       <button onclick="setModuleFilter('III')" data-mod="III" class="mod-tab shrink-0 px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400">
-        Module III: Dynamic Programming (50)
+        Module III: Dynamic Programming (68)
       </button>
       <button onclick="setModuleFilter('IV')" data-mod="IV" class="mod-tab shrink-0 px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400">
-        Module IV: Graphs, Tries & Dijkstra (50)
+        Module IV: Graphs, Tries & Dijkstra (59)
       </button>
     </div>
 
@@ -141,7 +239,7 @@
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 mb-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
       <div class="relative flex-1">
         <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        <input id="searchInput" type="text" oninput="onSearchInput(this.value)" placeholder="Search 200 questions by keyword, algorithm (e.g. Dijkstra, Kadane, Catalan, Morris), or Q#..." class="w-full pl-10 pr-4 py-2 rounded-lg text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <input id="searchInput" type="text" oninput="onSearchInput(this.value)" placeholder="Search 275 questions by keyword, algorithm (e.g. Dijkstra, Kadane, Catalan, Morris), or Q#..." class="w-full pl-10 pr-4 py-2 rounded-lg text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
       </div>
 
       <div class="flex items-center gap-1.5 flex-wrap">
@@ -156,23 +254,26 @@
     </div>
 
     <!-- Main Workspace Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <div id="mainWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <!-- Question Navigator Sidebar (Desktop + Collapsible Mobile) -->
       <aside class="lg:col-span-3 order-2 lg:order-1">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm lg:sticky lg:top-20">
-          <div class="flex items-center justify-between mb-3">
+        <details id="questionNavDetails" open class="question-nav bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm lg:sticky lg:top-20">
+          <summary class="question-nav-summary flex items-center justify-between mb-3">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Question Palette</h2>
-            <span id="filteredCountBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">200</span>
-          </div>
+            <span class="flex items-center gap-2"><span id="filteredCountBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">275</span><span class="question-nav-chevron" aria-hidden="true">⌄</span></span>
+          </summary>
           <div id="questionPalette" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[360px] lg:max-h-[calc(100vh-230px)] overflow-y-auto pr-1 custom-scrollbar">
             <!-- Buttons injected dynamically -->
           </div>
-          <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-3 text-[11px] text-slate-500">
+          <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-x-3 gap-y-2 text-[10px] text-slate-500">
             <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Correct</span>
             <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Wrong</span>
             <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Saved</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-violet-500 inline-block"></span> Set 2</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-cyan-500 inline-block"></span> Set 3</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-orange-500 inline-block"></span> Set 4</span>
           </div>
-        </div>
+        </details>
       </aside>
 
       <!-- Main Question Display Area -->
@@ -212,7 +313,7 @@
   <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl animate-fade-slide">
       <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Reset All Quiz Progress?</h3>
-      <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">This will clear all your answered questions, accuracy stats, and bookmarks across all 200 questions. This action cannot be undone.</p>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">This will clear all your answered questions, accuracy stats, and bookmarks across all 275 questions. This action cannot be undone.</p>
       <div class="flex justify-end gap-2.5">
         <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition">Cancel</button>
         <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">Yes, Reset Everything</button>
@@ -222,10 +323,10 @@
 
   <script>
     // =========================================================================
-    // COMPLETE 200-QUESTION BANK (SCSET-3045: MODULES I, II, III, IV)
+    // COMPLETE QUESTION BANK (SCSET-3045: MODULES I, II, III, IV)
     // Every question includes:
-    // - id, mod, modName, section, num, q, code (optional), options [A,B,C,D], ans (0-3),
-    //   theory, explanation, example (concrete dry-run / step-by-step trace)
+    // - id, mod, modName, section, num, q, code (optional), options, ans (index or indices),
+    //   theory, explanation, example, and optional source-set metadata
     // =========================================================================
     const QUESTION_BANK = [
       // ==================== MODULE I: COMPLEXITY & LINEAR DS (50 Qs) ====================
@@ -2068,6 +2169,629 @@
         theory: "Floyd-Warshall All-Pairs DP: dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) for k = 0..V-1.",
         explanation: "Testing every intermediate vertex k in the outermost loop computes shortest distances between all pairs (i, j) in O(V^3) time and O(V^2) space.",
         example: "For V <= 400: 3 nested loops (k, i, j) compute all 160,000 pairwise shortest paths in ~6.4 * 10^7 ops."
+      },
+      // Questions supplied in Set 2, Set 3, and Set 4. Set-specific palette
+      // colors distinguish imported questions from the original question bank.
+      {
+        id: "I-51", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 2 · Complexity, arrays, stacks & queues", num: 1, sourceSet: 2, sourceQuestion: 1,
+        q: "How many recursive calls are made by the Euclidean GCD function (n >= m)?",
+        code: "gcd(n, m):\n  if n % m == 0: return m\n  n = n % m\n  return gcd(m, n)",
+        options: ["Theta(log_2 n)", "Omega(n)", "Theta(log_2 log_2 n)", "Theta(sqrt(n))"], ans: 0,
+        theory: "Euclid's algorithm reduces its arguments by taking remainders; consecutive Fibonacci numbers give its worst-case number of recursive calls.",
+        explanation: "The number of calls is logarithmic in the input size, so the tight bound is Theta(log n).",
+        example: "Each pair of remainder steps reduces the larger argument by a constant factor in the worst case."
+      },
+      {
+        id: "I-52", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 2 · Complexity, arrays, stacks & queues", num: 2, sourceSet: 2, sourceQuestion: 2,
+        q: "What is the time complexity of the nested loops?",
+        code: "for i = n; i > 0; i /= 2:\n  for j = 0; j < i; j++:\n    count++",
+        options: ["O(n)", "O(n log n)", "O(1)", "O(n^2)"], ans: 0,
+        theory: "Work over a halving loop is a geometric series when the inner loop is bounded by the current value.",
+        explanation: "The total work is n + n/2 + n/4 + ... < 2n, which is O(n).",
+        example: "For n = 16, the inner loop runs 16 + 8 + 4 + 2 + 1 = 31 times."
+      },
+      {
+        id: "I-53", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 2 · Complexity, arrays, stacks & queues", num: 3, sourceSet: 2, sourceQuestion: 3,
+        q: "Given T(n+1) = T(n) + sqrt(n+1), T(1) = 1, what is the time complexity?",
+        options: ["O(n)", "O(n^1.5)", "O(n^2.5)", "O(n^2)"], ans: 1,
+        theory: "Unrolling the recurrence sums the square roots from 1 through n.",
+        explanation: "The sum of the first n square roots grows on the order of n^(3/2), so O(n^1.5).",
+        example: "T(n) contains a sum like 1 + sqrt(2) + ... + sqrt(n), approximated by the integral of sqrt(x)."
+      },
+      {
+        id: "I-54", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 2 · Complexity, arrays, stacks & queues", num: 4, sourceSet: 2, sourceQuestion: 4,
+        q: "What is the time complexity of the nested loop with step i?",
+        code: "for i = 1; i <= n; i++:\n  for j = 1; j <= n; j += i:\n    x++",
+        options: ["O(n)", "O(n log n)", "O(1)", "O(n^2)"], ans: 1,
+        theory: "The inner loop executes about n/i times for a fixed i, producing a harmonic sum.",
+        explanation: "Summing n/i over i = 1..n gives n times the harmonic series, or O(n log n).",
+        example: "For i=1 there are n iterations; for i=2 there are about n/2; later loops contribute progressively less."
+      },
+      {
+        id: "I-55", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 2 · Complexity, arrays, stacks & queues", num: 5, sourceSet: 2, sourceQuestion: 5,
+        q: "What is the tightest bound on space needed by this function?",
+        code: "int foo(int n) {\n  int sum = 0;\n  for (i = 1; i <= n; i++)\n    for (j = i; j <= n; j += i) sum += foo(j);\n}",
+        options: ["Theta(n log n)", "Theta(log n)", "Theta(n)", "Stack Overflow"], ans: 3,
+        theory: "A recursion that reaches the same argument again without a terminating condition does not return.",
+        explanation: "For i=1 and j=1, the function calls foo(1) again, which repeats the same call indefinitely; the call stack overflows.",
+        example: "foo(1) enters its loops and calls foo(1), so no recursive frame can complete."
+      },
+      {
+        id: "I-56", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 2 · Complexity, arrays, stacks & queues", num: 6, sourceSet: 2, sourceQuestion: 6,
+        q: "What is the complexity of T(n) = 2T(sqrt(n)) + log n, with T(n)=1 for n<=4?",
+        options: ["Theta(log n)", "Theta(log^2 n)", "Theta(n)", "Theta(log n · log log n)"], ans: 3,
+        theory: "Use m = log n to transform the square-root argument into a halving recurrence.",
+        explanation: "With S(m)=T(2^m), the recurrence becomes S(m)=2S(m/2)+m, which is Theta(m log m) = Theta(log n · log log n).",
+        example: "The recursion tree has log m levels and each level contributes Theta(m) work."
+      },
+      {
+        id: "I-57", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 2 · Complexity, arrays, stacks & queues", num: 7, sourceSet: 2, sourceQuestion: 7,
+        q: "How many times does statement 1 execute?",
+        code: "for i = 0; i < n; i++:\n  for j = 0; j < i; j++:\n    statement 1",
+        options: ["n", "n(n+1)/2", "n(n-1)/2", "n^2"], ans: 2,
+        theory: "The inner loop runs i times for each outer-loop value i.",
+        explanation: "The total is 0+1+...+(n-1) = n(n-1)/2.",
+        example: "For n=4, the statement executes 0+1+2+3 = 6 times."
+      },
+      {
+        id: "I-58", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 2 · Complexity, arrays, stacks & queues", num: 8, sourceSet: 2, sourceQuestion: 8,
+        q: "Which asymptotic statements are true? (I) n! = Theta((n+1)!), (II) log_4 n = Theta(log_2 n), (III) sqrt(log n) = O(log log n)",
+        options: ["(I) and (II) only", "(I) and (III) only", "(II) only", "All three"], ans: 2,
+        theory: "Constant changes of logarithm base do not change asymptotic growth; multiplying n! by n+1 does.",
+        explanation: "(I) is false because (n+1)!/n! = n+1 is unbounded. (II) is true by change of base. (III) is false because sqrt(log n) grows faster than log log n.",
+        example: "log_4 n = (1/2)log_2 n, so the two logarithms differ only by a constant factor."
+      },
+      {
+        id: "I-59", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 2 · Complexity, arrays, stacks & queues", num: 9, sourceSet: 2, sourceQuestion: 9,
+        q: "What is the time complexity of the loop?",
+        code: "while n > 2:\n  n = n / log(n)",
+        options: ["O(n)", "O(1)", "O(log n)", "O(log n / log log n)"], ans: 3,
+        theory: "Dividing n by log n repeatedly reduces its logarithm by about log log n per iteration.",
+        explanation: "The number of iterations is Theta(log n / log log n).",
+        example: "Taking logarithms changes n <- n/log n into log n <- log n - log log n."
+      },
+      {
+        id: "I-60", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 2 · Complexity, arrays, stacks & queues", num: 10, sourceSet: 2, sourceQuestion: 10,
+        q: "A priority queue implements a stack with PUSH(C)=INSERT(Q,C,K) and POP=DELETEMIN(Q). How should keys be chosen?",
+        options: ["Non-increasing order", "Non-decreasing order", "Strictly increasing order", "Strictly decreasing order"], ans: 3,
+        theory: "A stack removes the most recently inserted item first; DELETEMIN must therefore prioritize the newest key.",
+        explanation: "Assign each pushed item a strictly smaller key than the previous item, making the newest item the minimum.",
+        example: "Push A with key 3, then B with key 2. DELETEMIN returns B first."
+      },
+      {
+        id: "I-61", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 3 · Complexity, arrays, stacks & queues", num: 1, sourceSet: 3, sourceQuestion: 1,
+        q: "What is the time complexity of the loop?",
+        code: "while n > 2:\n  n = n / sqrt(n)  // sqrt is O(1)",
+        options: ["O(n)", "O(1)", "O(log log n)", "O(log n / log log n)"], ans: 2,
+        theory: "Dividing n by sqrt(n) is equivalent to replacing n by sqrt(n).",
+        explanation: "After k iterations the value is n^(1/2^k). It takes Theta(log log n) iterations; the worksheet key lists D, but the code as written gives C.",
+        example: "For n=2^16, repeated square roots reduce n to 2^8, 2^4, 2^2, then 2 in four iterations."
+      },
+      {
+        id: "I-62", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 3 · Complexity, arrays, stacks & queues", num: 2, sourceSet: 3, sourceQuestion: 2,
+        q: "Given T(1)=1 and T(n)=T(n-1)+2^n for n>1, what is T(n)?",
+        options: ["2^(n+1)-1", "2^n-1", "2^(n-1)-1", "2^(n+1)-3"], ans: 3,
+        theory: "Unroll the recurrence and sum the powers of two.",
+        explanation: "T(n)=1+sum(2^k, k=2..n)=2^(n+1)-3.",
+        example: "For n=2, T(2)=1+4=5, matching 2^3-3."
+      },
+      {
+        id: "I-63", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 3 · Complexity, arrays, stacks & queues", num: 3, sourceSet: 3, sourceQuestion: 3,
+        q: "What is the execution-time order of jabrat(n)?",
+        code: "jabrat(n) {\n  if (n == 1) return 1;\n  return 1/n + jabrat(n-1);\n}",
+        options: ["O(n)", "O(log n)", "O(n^2)", "O(log log n)"], ans: 0,
+        theory: "Each call makes one recursive call with its argument reduced by one.",
+        explanation: "There are n calls, each doing constant work, so the running time is O(n).",
+        example: "The recursion chain is jabrat(n), jabrat(n-1), ..., jabrat(1)."
+      },
+      {
+        id: "I-64", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 3 · Complexity, arrays, stacks & queues", num: 4, sourceSet: 3, sourceQuestion: 4,
+        q: "What is the order of growth of x?",
+        code: "for i = 1; i <= n; i++:\n  j = 2\n  while j <= n:\n    j = j*j\n    x++",
+        options: ["O(log n)", "O(n log n)", "O(n log log n)", "O(n^3)"], ans: 2,
+        theory: "Repeated squaring grows the loop variable doubly exponentially.",
+        explanation: "The inner loop takes Theta(log log n) iterations and runs n times, giving Theta(n log log n).",
+        example: "j progresses as 2, 4, 16, 256, ...; the number of squarings needed to exceed n is logarithmic in log n."
+      },
+      {
+        id: "I-65", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 3 · Complexity, arrays, stacks & queues", num: 5, sourceSet: 3, sourceQuestion: 5,
+        q: "If f(n) is O(g(n)), which statement is false?",
+        options: ["log f(n) is O(log g(n))", "2^f(n) is O(2^g(n))", "(n+1)^5 is O(n^5)", "None of these"], ans: 1,
+        theory: "Big-O bounds do not preserve order when the functions are passed through an exponential.",
+        explanation: "If f(n)=2n and g(n)=n, then f=O(g), but 2^f=4^n is not O(2^g). So B is false.",
+        example: "The claimed implication is not a generally valid Big-O transformation."
+      },
+      {
+        id: "I-66", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 3 · Complexity, arrays, stacks & queues", num: 6, sourceSet: 3, sourceQuestion: 6,
+        q: "What is the complexity of the nested-loop block?",
+        code: "for i = 1..n:\n  for j = 1..i*i:\n    if j % i == 0:\n      for k = 1..j:\n        sum++",
+        options: ["O(n^2)", "O(n^3)", "O(n^4)", "O(n)"], ans: 2,
+        theory: "For each i, the condition holds at multiples of i up to i^2.",
+        explanation: "The matching j values are i,2i,...,i^2. Their k-loop costs sum to Theta(i^3); summing over i gives Theta(n^4).",
+        example: "For fixed i, sum_{r=1..i} r*i = i^2*i(i+1)/2 = Theta(i^3)."
+      },
+      {
+        id: "I-67", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 3 · Complexity, arrays, stacks & queues", num: 7, sourceSet: 3, sourceQuestion: 7,
+        q: "Algorithm foo(a,n) computes a^n by repeated squaring. What is the solution of its recurrence?",
+        options: ["O(n log n)", "O(log n)", "O(n^2)", "O(n)"], ans: 1,
+        theory: "Repeated squaring halves the exponent at each recursive call.",
+        explanation: "There are Theta(log n) recursive levels with constant work per level, so the time is O(log n).",
+        example: "The exponent sequence is n, n/2, n/4, ..., 1."
+      },
+      {
+        id: "I-68", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 3 · Complexity, arrays, stacks & queues", num: 8, sourceSet: 3, sourceQuestion: 8,
+        q: "What is the asymptotic bound for T(n)=T(floor(n/2))+T(ceil(n/2))+1?",
+        options: ["O(n log n)", "O(log n)", "O(log^2 n)", "O(n)"], ans: 3,
+        theory: "This recurrence splits the problem into two halves and adds constant work.",
+        explanation: "There are n leaves and constant work per internal node, so T(n)=Theta(n).",
+        example: "The recursion tree is a balanced binary tree with n leaves and O(n) total nodes."
+      },
+      {
+        id: "I-69", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 3 · Complexity, arrays, stacks & queues", num: 9, sourceSet: 3, sourceQuestion: 9,
+        q: "What is the time complexity of the loop?",
+        code: "while n > 2:\n  n = n / log(n)",
+        options: ["O(n)", "O(1)", "O(log n)", "O(log n / log log n)"], ans: 3,
+        theory: "Each iteration reduces log n by approximately log log n.",
+        explanation: "The loop takes O(log n / log log n) iterations.",
+        example: "The update changes log n to log n - log log n."
+      },
+      {
+        id: "I-70", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 3 · Complexity, arrays, stacks & queues", num: 10, sourceSet: 3, sourceQuestion: 10,
+        q: "A priority queue implements a stack using PUSH(C)=INSERT(Q,C,K) and POP=DELETEMIN(Q). How should keys be chosen?",
+        options: ["Non-increasing order", "Non-decreasing order", "Strictly increasing order", "Strictly decreasing order"], ans: 3,
+        theory: "To implement LIFO using DELETEMIN, the most recently inserted item must have the smallest key.",
+        explanation: "Assign strictly decreasing keys as items are pushed.",
+        example: "Push A with key 2, then B with key 1; DELETEMIN removes B first."
+      },
+      {
+        id: "I-71", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 4 · Complexity, arrays, stacks & queues", num: 1, sourceSet: 4, sourceQuestion: 1,
+        q: "How many times does statement 4 execute in the average-of-prefix algorithm?",
+        code: "for i = 0 to n-1:\n  a = 0\n  for j = 0 to i:\n    a = a + X[j]\n  A[i] = a/(i+1)",
+        options: ["n^2", "n(n-1)/2", "n(n+1)/2", "(n-1)^2"], ans: 2,
+        theory: "The inner statement runs i+1 times for each i from 0 to n-1.",
+        explanation: "The total is 1+2+...+n = n(n+1)/2.",
+        example: "For n=4 the counts are 1+2+3+4=10."
+      },
+      {
+        id: "I-72", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 4 · Complexity, arrays, stacks & queues", num: 2, sourceSet: 4, sourceQuestion: 2,
+        q: "Algorithm P runs in O(N^2.5). Which statement is NOT true?",
+        options: ["For every N there may be inputs taking < N^2.4 time", "For every N there may be inputs taking < N^2.6 time", "For every N there may be inputs taking > N^2.4 time", "For every N there may be inputs taking > N^2.6 time"], ans: 3,
+        theory: "An O(N^2.5) upper bound rules out growth asymptotically larger than N^2.6.",
+        explanation: "The supplied answer key marks D: an algorithm with this upper bound cannot require more than N^2.6 time for arbitrarily large N under the usual asymptotic interpretation.",
+        example: "O(N^2.5) is a tighter asymptotic upper bound than O(N^2.6)."
+      },
+      {
+        id: "I-73", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 4 · Complexity, arrays, stacks & queues", num: 3, sourceSet: 4, sourceQuestion: 3,
+        q: "What is the best bound on the triple-nested loop?",
+        code: "sum = 0\nfor i = 0..n-1:\n  for j = 0..i*i-1:\n    for k = 0..j-1:\n      sum++",
+        options: ["O(n^4)", "O(n^5)", "O(n^3)", "O(n^6)"], ans: 1,
+        theory: "For each i, the innermost loop contributes the sum of j values up to i^2.",
+        explanation: "The work for fixed i is Theta((i^2)^2)=Theta(i^4); summing over i gives Theta(n^5).",
+        example: "sum_{i=0..n-1} sum_{j=0..i^2-1} j = Theta(sum i^4)=Theta(n^5)."
+      },
+      {
+        id: "I-74", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 4 · Complexity, arrays, stacks & queues", num: 4, sourceSet: 4, sourceQuestion: 4, multipleAnswers: true,
+        q: "What is the asymptotic result of sum_{1<=k<=n} O(n)? (Select all valid answers.)",
+        options: ["O(n)", "O(n^2)", "O(3n^2)", "O(1.5n^2)"], ans: [1, 2, 3],
+        theory: "Adding n terms, each bounded by O(n), gives O(n^2); constant multiples of that bound are equivalent.",
+        explanation: "The sum is O(n^2), and O(3n^2) and O(1.5n^2) are equivalent Big-O bounds. All three are valid.",
+        example: "n terms times O(n) work per term gives O(n^2)."
+      },
+      {
+        id: "I-75", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 4 · Complexity, arrays, stacks & queues", num: 5, sourceSet: 4, sourceQuestion: 5,
+        q: "Which recurrence arises for binary search?",
+        options: ["T(n)=T(n/2)+k", "T(n)=2T(n/2)+k", "T(n)=T(n/2)+log n", "T(n)=T(n/2)+n"], ans: 0,
+        theory: "Binary search makes one recursive call on half the input and performs constant work.",
+        explanation: "Its recurrence is T(n)=T(n/2)+k for constant k.",
+        example: "Each comparison discards half the remaining search interval."
+      },
+      {
+        id: "I-76", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 4 · Complexity, arrays, stacks & queues", num: 6, sourceSet: 4, sourceQuestion: 6, multipleAnswers: true,
+        q: "For g1(n)=n^3 (n<=10000), else n^2; and g2(n)=n (n<=100), else n^3, which statements are true? (Select all.)",
+        options: ["g1 is O(g2)", "g1 is O(n^3)", "g2 is O(g1)", "g2 is O(n)"], ans: [0, 1],
+        theory: "Asymptotic comparisons are determined by the functions' behavior for sufficiently large n.",
+        explanation: "For large n, g1=n^2 and g2=n^3, so g1=O(g2); g1 is also O(n^3). The other two claims fail.",
+        example: "Past both thresholds, compare n^2 with n^3."
+      },
+      {
+        id: "I-77", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 4 · Complexity, arrays, stacks & queues", num: 7, sourceSet: 4, sourceQuestion: 7,
+        q: "Given T(1)=2 and T(n)=3T(n/4)+n, what is the solution?",
+        options: ["O(n)", "O(log n)", "O(n^(3/4))", "None of the above"], ans: 0,
+        theory: "Compare n with n^(log_4 3) using the Master Theorem.",
+        explanation: "The non-recursive work n grows polynomially faster than n^(log_4 3), and the regularity condition holds, so T(n)=Theta(n).",
+        example: "At each level, total subproblem work shrinks by a factor 3/4."
+      },
+      {
+        id: "I-78", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 4 · Complexity, arrays, stacks & queues", num: 8, sourceSet: 4, sourceQuestion: 8,
+        q: "Which statement is false?",
+        options: ["100n log n = O(n log n / 100)", "sqrt(log n) = O(log log n)", "0<x<y implies n^x=O(n^y)", "2^n is not O(n^k)"], ans: 1,
+        theory: "A square root of log n grows faster than log log n.",
+        explanation: "Statement B is false. The remaining statements hold under the usual asymptotic definitions.",
+        example: "Let t=log n; sqrt(t) grows faster than log t."
+      },
+      {
+        id: "I-79", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 4 · Complexity, arrays, stacks & queues", num: 9, sourceSet: 4, sourceQuestion: 9,
+        q: "With n elements in a stack implemented using two queues, how many enqueue and dequeue operations are needed for one pop?",
+        options: ["3n+1, 2n-1", "2n-2, 2n-1", "2n, 2n+1", "2n-2, 3n-3"], ans: 1,
+        theory: "The costly-pop implementation transfers all but the last element, then transfers the remaining elements back.",
+        explanation: "The listed minimum is 2n-2 enqueues and 2n-1 dequeues.",
+        example: "Move n-1 items out, remove the last item, then restore n-1 items using the other queue."
+      },
+      {
+        id: "I-80", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Set 4 · Complexity, arrays, stacks & queues", num: 10, sourceSet: 4, sourceQuestion: 10,
+        q: "What does this recursive code do to a simple queue Q?",
+        code: "DoSomething(Q):\n  if not isempty(Q):\n    temp = dequeue(Q)\n    DoSomething(Q)\n    enqueue(temp, Q)",
+        options: ["Implements a stack using a queue", "Prints the elements", "Reverses the queue", "Prints in reverse without changing contents"], ans: 2,
+        theory: "The function removes each item before recursing, then enqueues it while the calls unwind.",
+        explanation: "Items are appended in reverse removal order, so the queue is reversed.",
+        example: "A,B,C are dequeued in order and enqueued during unwinding as C,B,A."
+      },
+      {
+        id: "II-51", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 2 · Trees", num: 11, sourceSet: 2, sourceQuestion: 11,
+        q: "Fill the blank in the binary-tree size function.",
+        code: "int Size(node *t) {\n  if (t == NULL) return 0;\n  return ____;\n}",
+        options: ["Size(left)+Size(right)", "Size(left)+Size(right)+1", "Size(right)", "Size(left)"], ans: 1,
+        theory: "A tree's size is the root plus the sizes of its left and right subtrees.",
+        explanation: "The recursive expression is Size(left)+Size(right)+1.",
+        example: "A leaf has size 0+0+1=1."
+      },
+      {
+        id: "II-52", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 2 · Trees", num: 12, sourceSet: 2, sourceQuestion: 12,
+        q: "What does this queue-based algorithm do on a binary tree?",
+        code: "Q.enqueue(root)\nwhile not Q.empty():\n  V = Q.dequeue()\n  if internal(V):\n    Q.enqueue(left(V))\n    Q.enqueue(right(V))",
+        options: ["Level-order traversal", "DFS", "Displays leaves", "Displays internal nodes"], ans: 0,
+        theory: "A FIFO queue visits nodes in the order they are discovered, one level at a time.",
+        explanation: "The algorithm performs breadth-first, or level-order, traversal.",
+        example: "The root is processed first, then its children, then the next level."
+      },
+      {
+        id: "II-53", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 2 · Trees", num: 13, sourceSet: 2, sourceQuestion: 13,
+        q: "After n random insertions into an empty BST, what is the ratio height/log_2(n)?",
+        options: ["O(log n)", "O(n)", "O(n log n)", "O(1)"], ans: 3,
+        theory: "A randomly built BST has expected height proportional to log n.",
+        explanation: "The ratio of expected height to log_2 n is bounded by a constant, O(1).",
+        example: "Expected height is Theta(log n), so dividing by log n yields Theta(1)."
+      },
+      {
+        id: "II-54", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 2 · Trees", num: 14, sourceSet: 2, sourceQuestion: 14,
+        q: "For the recursive maximum-node count n(L)=1 at L=0, what term is added at level L to count all nodes through that level?",
+        options: ["2^L", "2^(L-1)", "2^L-1", "2^(L-1)-1"], ans: 1,
+        theory: "A perfect binary tree has 2^(L-1) nodes on level L when levels are numbered from 1 in the recurrence term.",
+        explanation: "The supplied answer key identifies the missing term as 2^(L-1).",
+        example: "Each level contributes a power-of-two number of nodes."
+      },
+      {
+        id: "II-55", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 2 · Trees", num: 15, sourceSet: 2, sourceQuestion: 15,
+        q: "In the indexed BST with root 3, left child 2 (with left child 1), and right child 5 (with children 4 and 6), what is the rank of node 5?",
+        options: ["1", "2", "3", "4"], ans: 3,
+        theory: "The rank of a node in an indexed BST counts its position in sorted order.",
+        explanation: "Nodes 1, 2, 3 precede 5, so node 5 has rank 4.",
+        example: "Inorder traversal is 1,2,3,4,5,6."
+      },
+      {
+        id: "II-56", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 2 · Trees", num: 16, sourceSet: 2, sourceQuestion: 16,
+        q: "Function A prints left-right-root and function B prints left-root-right. Which matching of invocations to traversal sequences is correct?",
+        options: ["P-2, Q-4, R-3, S-1", "P-2, Q-3, R-4, S-1", "P-2, Q-3, R-1, S-4", "P-3, Q-4, R-2, S-1"], ans: 1,
+        theory: "Left-right-root is postorder; left-root-right is inorder.",
+        explanation: "The worksheet answer key gives matching B. The tree diagrams and sequence definitions referenced by the question were not included in the provided document text.",
+        example: "The answer is retained from the supplied key; use the original worksheet figures to verify the matching."
+      },
+      {
+        id: "II-57", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 3 · Trees", num: 11, sourceSet: 3, sourceQuestion: 11,
+        q: "A full 3-ary tree has 19 nodes. How many internal nodes does it have?",
+        options: ["3", "4", "5", "6"], ans: 3,
+        theory: "In a full m-ary tree, total nodes n=mI+1 where I is the number of internal nodes.",
+        explanation: "19=3I+1, so I=6.",
+        example: "Six internal nodes have 18 child edges; with one root, the tree has 19 nodes."
+      },
+      {
+        id: "II-58", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 3 · Trees", num: 12, sourceSet: 3, sourceQuestion: 12,
+        q: "What does this function return on a binary tree?",
+        code: "int foo(node *p) {\n  if (p == NULL) return 0;\n  return foo(p->left) + 1 + foo(p->right);\n}",
+        options: ["Counts leaves", "Counts right children", "Counts total nodes", "Counts left children"], ans: 2,
+        theory: "The function adds one for every non-null node and recursively processes both children.",
+        explanation: "It returns the total number of nodes in the tree.",
+        example: "A leaf returns 0+1+0=1."
+      },
+      {
+        id: "II-59", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 3 · Trees", num: 13, sourceSet: 3, sourceQuestion: 13,
+        q: "For which data structures can we find and remove the k-th largest element in O(log n) worst-case time when k is constant? (I) Min-heap (II) Sorted array (III) Balanced BST",
+        options: ["I, II and III", "II and III only", "I only", "I and III only"], ans: 1,
+        theory: "A sorted array gives direct indexed access near its end; an augmented balanced BST supports order-statistic selection.",
+        explanation: "The answer key selects the sorted array and balanced BST. A min-heap does not directly expose an arbitrary k-th largest element.",
+        example: "For a sorted array, the k-th largest position is near the end; in an order-statistic BST, subtree sizes guide the search."
+      },
+      {
+        id: "II-60", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 3 · Trees", num: 14, sourceSet: 3, sourceQuestion: 14,
+        q: "What does getvalue() search for in a binary search tree?",
+        code: "while (t && value != t->value)\n  t = (value < t->value) ? t->left : t->right;",
+        options: ["Minimum", "Maximum", "A given value", "Predecessor"], ans: 2,
+        theory: "A BST search compares the target value with each visited node and selects the corresponding subtree.",
+        explanation: "The loop searches for the given value.",
+        example: "If the target is smaller, continue left; otherwise continue right."
+      },
+      {
+        id: "II-61", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 3 · Trees", num: 15, sourceSet: 3, sourceQuestion: 15,
+        q: "How many insertion orders of {1,2,...,7} create an AVL tree that requires no rotation?",
+        options: ["96", "48", "192", "240"], ans: 0,
+        theory: "The order must keep every insertion prefix balanced without triggering an AVL rotation.",
+        explanation: "The supplied answer key gives 96 insertion orders.",
+        example: "This count is obtained by enumerating valid insertion sequences that preserve AVL balance at each step."
+      },
+      {
+        id: "II-62", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 3 · Trees", num: 16, sourceSet: 3, sourceQuestion: 16,
+        q: "What does this function compute?",
+        code: "int foo(BTNode *t) {\n  if (!t->right_child) return 1;\n  return 1 + foo(t->right_child);\n}",
+        options: ["Total trees in forest", "Total nodes", "Nodes with only right child", "None of these"], ans: 3,
+        theory: "The function follows right-child links until none remains.",
+        explanation: "It computes the length of the rightmost path (right spine), which is not listed among the choices; the key selects D.",
+        example: "Each recursive call contributes one node on the right spine."
+      },
+      {
+        id: "II-63", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 4 · Trees", num: 11, sourceSet: 4, sourceQuestion: 11,
+        q: "Fill the blank in the binary-tree size function.",
+        code: "int Size(node *t) {\n  if (t == NULL) return 0;\n  return ____;\n}",
+        options: ["Size(left)+Size(right)", "Size(left)+Size(right)+1", "Size(right)", "Size(left)"], ans: 1,
+        theory: "Tree size includes the current node and both subtrees.",
+        explanation: "The expression is Size(left)+Size(right)+1.",
+        example: "For a leaf, both subtree sizes are zero, so the result is one."
+      },
+      {
+        id: "II-64", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 4 · Trees", num: 12, sourceSet: 4, sourceQuestion: 12,
+        q: "What does this queue-based algorithm do on a binary tree?",
+        code: "Q.enqueue(root)\nwhile not Q.empty():\n  V = Q.dequeue()\n  if internal(V): enqueue(left(V)); enqueue(right(V))",
+        options: ["Level-order traversal", "DFS", "Displays leaves", "Displays internal nodes"], ans: 0,
+        theory: "A FIFO queue processes discovered tree nodes breadth-first.",
+        explanation: "The algorithm visits nodes in level order.",
+        example: "It processes the root, then its children, then their children."
+      },
+      {
+        id: "II-65", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 4 · Trees", num: 13, sourceSet: 4, sourceQuestion: 13,
+        q: "After n random insertions into an empty BST, what is the ratio height/log_2(n)?",
+        options: ["O(log n)", "O(n)", "O(n log n)", "O(1)"], ans: 3,
+        theory: "The expected height of a BST built from random insertion order is proportional to log n.",
+        explanation: "The ratio is O(1).",
+        example: "Expected height Theta(log n) divided by log n is Theta(1)."
+      },
+      {
+        id: "II-66", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 4 · Trees", num: 14, sourceSet: 4, sourceQuestion: 14,
+        q: "For n(L)=1 at L=0 and n(L)=n(L-1)+? for L>0, what is the missing term?",
+        options: ["2^L", "2^(L-1)", "2^L-1", "2^(L-1)-1"], ans: 1,
+        theory: "A perfect binary tree adds a power-of-two number of nodes at each level.",
+        explanation: "The supplied answer key gives 2^(L-1).",
+        example: "The term represents the nodes contributed by the next level in the stated recurrence."
+      },
+      {
+        id: "II-67", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 4 · Trees", num: 15, sourceSet: 4, sourceQuestion: 15,
+        q: "For insertion order 45, 30, 8, 36, 60, 51, what is the difference between the heights of the resulting BST and AVL tree?",
+        options: ["3", "2", "0", "1"], ans: 3,
+        theory: "An AVL tree rebalances after insertions to maintain logarithmic height.",
+        explanation: "The supplied answer key gives a height difference of 1.",
+        example: "Insert the listed keys in order into both trees and compare their heights."
+      },
+      {
+        id: "II-68", mod: "II", modName: "Module II: Trees & BSTs", section: "Set 4 · Trees", num: 16, sourceSet: 4, sourceQuestion: 16,
+        q: "What is the pre-order traversal of the AVL tree formed by inserting 31, 36, 40, 19, 14, 24, 50?",
+        options: ["31, 19, 14, 24, 36, 40, 50", "31, 19, 14, 24, 40, 36, 50", "36, 19, 14, 31, 24, 40, 50", "None of these"], ans: 2,
+        theory: "AVL insertion applies rotations when a node's balance factor leaves the allowed range.",
+        explanation: "The supplied answer key selects C.",
+        example: "Rebalance after each insertion, then visit root-left-right."
+      },
+      {
+        id: "III-51", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 2 · Greedy design & graph algorithms", num: 17, sourceSet: 2, sourceQuestion: 17,
+        q: "Match each algorithm to its design paradigm: 1 Quick Sort, 2 Graph colouring, 3 String editing, 4 Prim's algorithm; P D&C, Q Greedy, R DP, S Backtracking.",
+        options: ["P-4,Q-3,R-2,S-1", "P-2,Q-1,R-3,S-4", "P-3,Q-2,R-1,S-4", "P-1,Q-4,R-3,S-2"], ans: 3,
+        theory: "Quicksort is divide-and-conquer, Prim is greedy, string edit distance uses dynamic programming, and graph colouring can use backtracking.",
+        explanation: "The correct mapping is P-1, Q-4, R-3, S-2.",
+        example: "Each paradigm corresponds respectively to Quick Sort, Prim, string editing, and graph colouring."
+      },
+      {
+        id: "III-52", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 2 · Greedy design & graph algorithms", num: 18, sourceSet: 2, sourceQuestion: 18,
+        q: "For n=5, capacity W=12, profits (10,6,15,8,6), and weights (2,3,15,4,1), what is the maximum fractional-knapsack profit?",
+        options: ["32", "39", "37", "None"], ans: 0,
+        theory: "Fractional knapsack selects items in descending profit-to-weight ratio and may take a fraction of the final item.",
+        explanation: "Take items with ratios 5, 6, 2, and 2 (weight 10, profit 30), then take 2/15 of the item with ratio 1 for 2 more profit: total 32. The supplied answer key says 37, but direct calculation gives 32.",
+        example: "Selected profit: 10 + 6 + 6 + 8 + (2/15)*15 = 32."
+      },
+      {
+        id: "III-53", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 2 · Greedy design & graph algorithms", num: 19, sourceSet: 2, sourceQuestion: 19,
+        q: "For jobs with profits {30,20,60,50,90,10,70,40} and deadlines {3,1,2,1,3,4,2,3}, what is the maximum achievable profit?",
+        options: ["230"], ans: 0, answerText: "230",
+        theory: "Job sequencing with deadlines schedules the highest-profit feasible jobs into available slots.",
+        explanation: "The supplied answer key gives a maximum achievable profit of 230.",
+        example: "Sort jobs by profit and place each in the latest free slot before its deadline."
+      },
+      {
+        id: "III-54", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 2 · Greedy design & graph algorithms", num: 20, sourceSet: 2, sourceQuestion: 20,
+        q: "For messages m1-m5 with probabilities 0.09, 0.46, 0.21, 0.19, 0.05, what are Huffman codes for m2 and m5?",
+        options: ["01, 111", "0, 111", "0, 110", "0, 1100"], ans: 1,
+        theory: "Huffman coding repeatedly combines the two least-probable symbols to build an optimal prefix tree.",
+        explanation: "The supplied key gives m2=0 and m5=111.",
+        example: "Combine probabilities 0.05 and 0.09 first, then continue combining the smallest available weights."
+      },
+      {
+        id: "III-55", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 2 · Greedy design & graph algorithms", num: 21, sourceSet: 2, sourceQuestion: 21,
+        q: "What is the optimal technique and complexity for activity selection?",
+        options: ["D&C, O(n^2)", "DP, O(2^n)", "Greedy, O(n log n)", "DFS, O(n log n)"], ans: 2,
+        theory: "Sort activities by finish time and repeatedly choose the next compatible activity.",
+        explanation: "The greedy algorithm takes O(n log n) time including sorting.",
+        example: "After sorting by finish time, scan once and accept each task whose start is after the last selected finish."
+      },
+      {
+        id: "III-56", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 2 · Greedy design & graph algorithms", num: 22, sourceSet: 2, sourceQuestion: 22,
+        q: "What is the running time of the Bellman-Ford algorithm?",
+        options: ["O(V^3)", "O(V^2)", "O(EV)", "O(V+E log V)"], ans: 2,
+        theory: "Bellman-Ford relaxes every edge up to V-1 times.",
+        explanation: "Its standard running time is O(VE).",
+        example: "There are V-1 passes over E edges, followed by one optional pass for negative-cycle detection."
+      },
+      {
+        id: "III-57", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 3 · Dynamic programming", num: 17, sourceSet: 3, sourceQuestion: 17,
+        q: "The Floyd-Warshall algorithm for all-pairs shortest paths is based on which paradigm?",
+        options: ["Greedy", "Divide-and-conquer", "Dynamic programming", "Neither"], ans: 2,
+        theory: "Floyd-Warshall progressively allows each vertex as an intermediate point in paths.",
+        explanation: "This is dynamic programming.",
+        example: "Update dist[i][j] using dist[i][k]+dist[k][j] for successive intermediate vertices k."
+      },
+      {
+        id: "III-58", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 3 · Dynamic programming", num: 18, sourceSet: 3, sourceQuestion: 18,
+        q: "What is the time complexity of computing the transitive closure of a binary relation on n elements?",
+        options: ["O(n)", "O(n log n)", "O(n^(3/2))", "O(n^3)"], ans: 3,
+        theory: "A standard transitive-closure algorithm checks paths through each possible intermediate vertex.",
+        explanation: "The standard Floyd-Warshall-style method takes O(n^3).",
+        example: "Three nested loops range over source, destination, and intermediate vertices."
+      },
+      {
+        id: "III-59", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 3 · Dynamic programming", num: 19, sourceSet: 3, sourceQuestion: 19,
+        q: "For matrices 10x5, 5x20, 20x10, and 10x5, what is the minimum number of scalar multiplications for A1A2A3A4?",
+        options: ["1500"], ans: 0, answerText: "1500",
+        theory: "Matrix-chain multiplication chooses a parenthesization that minimizes the number of scalar products.",
+        explanation: "The minimum cost is 1500.",
+        example: "One optimal grouping is A1((A2A3)A4): 1000 + 250 + 250 = 1500."
+      },
+      {
+        id: "III-60", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 3 · Dynamic programming", num: 20, sourceSet: 3, sourceQuestion: 20,
+        q: "For A=\"qpqrr\" and B=\"pqprqrp\", if x is LCS length and y is the number of such LCSs, what is x+10y?",
+        options: ["34"], ans: 0, answerText: "34",
+        theory: "LCS dynamic programming computes the longest common subsequence length; counting distinct LCS strings is a related extension.",
+        explanation: "The supplied result is x=4 and y=3, so x+10y=34.",
+        example: "4 + 10*3 = 34."
+      },
+      {
+        id: "III-61", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 3 · Dynamic programming", num: 21, sourceSet: 3, sourceQuestion: 21,
+        q: "Match algorithms to paradigms: P Dijkstra, Q Floyd-Warshall, R Binary search, S graph backtracking search; 1 D&C, 2 DP, 3 Greedy, 4 DFS, 5 BFS.",
+        options: ["P-1,Q-3,R-1,S-5", "P-3,Q-3,R-1,S-5", "P-3,Q-2,R-1,S-4", "P-3,Q-2,R-1,S-5"], ans: 2,
+        theory: "Dijkstra is greedy, Floyd-Warshall is dynamic programming, binary search is divide-and-conquer, and graph backtracking uses DFS.",
+        explanation: "The matching is P-3, Q-2, R-1, S-4.",
+        example: "Map each algorithm to its standard design paradigm."
+      },
+      {
+        id: "III-62", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 3 · Dynamic programming", num: 22, sourceSet: 3, sourceQuestion: 22,
+        q: "The linear-time algorithm that computes longest increasing subsequence lengths Li from the end of an array uses which paradigm?",
+        options: ["Dynamic programming", "Divide-and-conquer", "Greedy", "Backtracking"], ans: 0,
+        theory: "LIS solutions build results from related subproblems.",
+        explanation: "The supplied answer is dynamic programming.",
+        example: "Each position's result is computed from compatible later positions."
+      },
+      {
+        id: "III-63", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 4 · Greedy design & graph algorithms", num: 17, sourceSet: 4, sourceQuestion: 17,
+        q: "Match algorithms to paradigms: 1 Quick Sort, 2 Graph colouring, 3 String editing, 4 Prim's Algorithm; P D&C, Q Greedy, R DP, S Backtracking.",
+        options: ["P-4,Q-3,R-2,S-1", "P-2,Q-1,R-3,S-4", "P-3,Q-2,R-1,S-4", "P-1,Q-4,R-3,S-2"], ans: 3,
+        theory: "Quicksort uses divide-and-conquer, Prim uses greedy selection, edit distance uses DP, and graph coloring often uses backtracking.",
+        explanation: "The correct mapping is P-1, Q-4, R-3, S-2.",
+        example: "Each method corresponds to its standard algorithmic paradigm."
+      },
+      {
+        id: "III-64", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 4 · Greedy design & graph algorithms", num: 18, sourceSet: 4, sourceQuestion: 18,
+        q: "For n=5, capacity W=12, profits (10,6,15,8,6), and weights (2,3,15,4,1), what is the maximum fractional-knapsack profit?",
+        options: ["32", "39", "37", "None"], ans: 0,
+        theory: "Fractional knapsack takes items by descending profit-to-weight ratio, allowing a fraction of the last item.",
+        explanation: "Selecting weight 10 yields profit 30, then taking 2/15 of the weight-15 item adds 2, for a total of 32. The supplied key says 37, but recalculation gives 32.",
+        example: "Ratios are 5, 2, 1, 2, and 6; fill the capacity in that order to get 32."
+      },
+      {
+        id: "III-65", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 4 · Greedy design & graph algorithms", num: 19, sourceSet: 4, sourceQuestion: 19,
+        q: "Jobs have profits {30,20,60,50,90,10,70,40} and deadlines {3,1,2,1,3,4,2,3}. What is the maximum achievable profit?",
+        options: ["230"], ans: 0, answerText: "230",
+        theory: "Schedule jobs by decreasing profit, placing each into the latest available slot before its deadline.",
+        explanation: "The supplied answer key gives 230.",
+        example: "The job-sequencing greedy schedule fits the highest-profit feasible jobs into the four deadline slots."
+      },
+      {
+        id: "III-66", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 4 · Greedy design & graph algorithms", num: 20, sourceSet: 4, sourceQuestion: 20,
+        q: "For message probabilities m1-m5 = 0.09, 0.46, 0.21, 0.19, 0.05, what are Huffman codes for m2 and m5?",
+        options: ["01, 111", "0, 111", "0, 110", "0, 1100"], ans: 1,
+        theory: "Huffman coding repeatedly merges the least probable symbols.",
+        explanation: "The supplied key gives m2=0 and m5=111.",
+        example: "The first merge combines m5 (0.05) and m1 (0.09); subsequent merges determine their shared prefix."
+      },
+      {
+        id: "III-67", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 4 · Greedy design & graph algorithms", num: 21, sourceSet: 4, sourceQuestion: 21,
+        q: "What is the optimal technique and complexity for activity selection?",
+        options: ["D&C, O(n^2)", "DP, O(2^n)", "Greedy, O(n log n)", "DFS, O(n log n)"], ans: 2,
+        theory: "Sorting by finish time and selecting compatible tasks gives an optimal greedy solution.",
+        explanation: "The complexity is O(n log n) including sorting.",
+        example: "Sort tasks by finish time and scan once to choose the next compatible one."
+      },
+      {
+        id: "III-68", mod: "III", modName: "Module III: Dynamic Programming", section: "Set 4 · Greedy design & graph algorithms", num: 22, sourceSet: 4, sourceQuestion: 22,
+        q: "What is the running time of Bellman-Ford?",
+        options: ["O(V^3)", "O(V^2)", "O(EV)", "O(V+E log V)"], ans: 2,
+        theory: "Bellman-Ford relaxes all edges for up to V-1 passes.",
+        explanation: "Its time complexity is O(EV).",
+        example: "Each of V-1 passes processes E edges."
+      },
+      {
+        id: "IV-51", mod: "IV", modName: "Module IV: Graphs, Tries & Dijkstra", section: "Set 2 · Graph algorithms", num: 23, sourceSet: 2, sourceQuestion: 23,
+        q: "On 100 vertices, join i and j when |i-j| is 8 or 12. How many connected components are there?",
+        options: ["8", "4", "12", "25"], ans: 1,
+        theory: "With fixed-length edges on integer vertices, connected components are determined by the greatest common divisor of the step sizes.",
+        explanation: "gcd(8,12)=4, giving four residue classes and four connected components.",
+        example: "Vertices connected by these steps have the same residue modulo 4."
+      },
+      {
+        id: "IV-52", mod: "IV", modName: "Module IV: Graphs, Tries & Dijkstra", section: "Set 2 · Graph algorithms", num: 24, sourceSet: 2, sourceQuestion: 24,
+        q: "In a DFS of an undirected graph, if v is the first new vertex visited after u, which is always true?",
+        options: ["(u,v) is an edge and u is a descendant of v", "(u,v) is an edge and v is a descendant of u", "If no edge, u is a leaf", "If no edge, they have the same parent"], ans: 1,
+        theory: "DFS discovers a new vertex by traversing an edge from the current vertex.",
+        explanation: "The discovery edge (u,v) belongs to the DFS tree, with v a descendant of u.",
+        example: "The recursive DFS call from u visits v before returning to u."
+      },
+      {
+        id: "IV-53", mod: "IV", modName: "Module IV: Graphs, Tries & Dijkstra", section: "Set 2 · Graph algorithms", num: 25, sourceSet: 2, sourceQuestion: 25,
+        q: "In BFS from r, if u is visited before v, which distance statement always holds?",
+        options: ["d(r,u) < d(r,v)", "d(r,u) > d(r,v)", "d(r,u) <= d(r,v)", "None"], ans: 2,
+        theory: "BFS processes vertices in nondecreasing distance from the source.",
+        explanation: "A vertex visited earlier has distance no greater than one visited later.",
+        example: "The queue processes every vertex at distance d before vertices at distance d+1."
+      },
+      {
+        id: "IV-54", mod: "IV", modName: "Module IV: Graphs, Tries & Dijkstra", section: "Set 3 · Graph algorithms", num: 23, sourceSet: 3, sourceQuestion: 23,
+        q: "Finding all vertices reachable from a given vertex can be solved in what time?",
+        options: ["O(|V|^2)", "O(|V|+|E|)", "O(|V|·|E|)", "Intractable"], ans: 1,
+        theory: "A graph traversal visits each reachable vertex and examines its incident edges.",
+        explanation: "BFS or DFS takes O(|V|+|E|) time with adjacency lists.",
+        example: "Mark each vertex once and scan each edge at most a constant number of times."
+      },
+      {
+        id: "IV-55", mod: "IV", modName: "Module IV: Graphs, Tries & Dijkstra", section: "Set 3 · Graph algorithms", num: 24, sourceSet: 3, sourceQuestion: 24,
+        q: "For a DFS tree S of a connected undirected graph G, which statement is true?",
+        options: ["A leaf of S cannot be an articulation point", "The root is an articulation point iff it has at least two DFS-tree children", "Both A and B", "Neither"], ans: 2,
+        theory: "A DFS root is an articulation point exactly when it has at least two tree children; a non-root leaf cannot disconnect the graph when removed.",
+        explanation: "Both statements are true.",
+        example: "Removing a root with two DFS subtrees separates them; a DFS leaf has no child subtree to disconnect."
+      },
+      {
+        id: "IV-56", mod: "IV", modName: "Module IV: Graphs, Tries & Dijkstra", section: "Set 3 · Graph algorithms", num: 25, sourceSet: 3, sourceQuestion: 25,
+        q: "Which statement is true when comparing BFS and DFS?",
+        options: ["BFS generates the minimum spanning tree", "BFS uses less space than DFS", "BFS finds shortest paths in an unweighted graph", "BFS takes O(log n) time while DFS takes O(n)"], ans: 2,
+        theory: "BFS explores vertices in layers of increasing distance.",
+        explanation: "In an unweighted graph, BFS finds a shortest path from its start vertex to every reachable vertex.",
+        example: "The first time a vertex is reached is through a path with the fewest edges."
+      },
+      {
+        id: "IV-57", mod: "IV", modName: "Module IV: Graphs, Tries & Dijkstra", section: "Set 4 · Graph algorithms", num: 23, sourceSet: 4, sourceQuestion: 23,
+        q: "An undirected graph is represented by an adjacency matrix. What time is required to determine the degree of any vertex?",
+        options: ["O(|V|)", "O(|E|)", "O(|V|^2)", "O(|E|+|V|)"], ans: 0,
+        theory: "A matrix row records all edges incident to one vertex.",
+        explanation: "Scan the row for that vertex, taking O(|V|) time.",
+        example: "Count the nonzero entries in the selected adjacency-matrix row."
+      },
+      {
+        id: "IV-58", mod: "IV", modName: "Module IV: Graphs, Tries & Dijkstra", section: "Set 4 · Graph algorithms", num: 24, sourceSet: 4, sourceQuestion: 24,
+        q: "Which statement about a DFS tree of a connected undirected graph is true?",
+        options: ["A leaf cannot be an articulation point", "The root is an articulation point iff it has at least two DFS-tree children", "Both statements", "Neither statement"], ans: 2,
+        theory: "The DFS-root child-count rule characterizes root articulation points; a leaf is not an articulation point.",
+        explanation: "Both statements are true.",
+        example: "If the root has multiple child subtrees, removing it disconnects them; removing a leaf does not disconnect the remaining vertices."
+      },
+      {
+        id: "IV-59", mod: "IV", modName: "Module IV: Graphs, Tries & Dijkstra", section: "Set 4 · Graph algorithms", num: 25, sourceSet: 4, sourceQuestion: 25,
+        q: "In BFS of a directed graph, which listed properties hold? (I) no forward edges, (II) tree edge has d[v]=d[u]+1, (III) cross edge has d[v]<=d[u]+1, (IV) back edge has 0<=d[v]<=d[u].",
+        options: ["III and IV only", "I and III only", "I, II and IV only", "I, II, III, and IV"], ans: 3,
+        theory: "BFS edge classifications and distances constrain which edges can occur and how far their endpoints can be.",
+        explanation: "All four statements hold: BFS has no forward edges, tree edges advance one layer, every edge satisfies d[v] <= d[u]+1, and back edges point to ancestors.",
+        example: "The worksheet answer key marks C, but statement III is also always true for a directed edge, so the choices are corrected here."
       }
     ];
 
@@ -2077,11 +2801,15 @@
     const STORAGE_KEY = "scset3045_cp_quiz_state_v1";
     const PROGRESS_COOKIE_KEY = "scset3045_cp_quiz_progress_v1";
     const PROGRESS_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
-    const STAR_PROMPT_KEY = "scset3045_cp_star_prompted_v1";
+    const LEGACY_QUESTION_COUNT = 200;
+    const STAR_PROMPT_KEY = "scset3045_cp_star_prompted_v2";
+    const LEGACY_STAR_PROMPT_KEY = "scset3045_cp_star_prompted_v1";
     const STAR_PROMPT_ANSWER_THRESHOLD = 5;
-    let hasShownStarPrompt = false;
+    const STAR_PROMPT_INTERVAL = 10;
+    let lastStarPromptAt = 0;
     let state = {
       answers: {},       // { "I-1": 2, ... }
+      selections: {},    // Pending selections for multiple-answer questions
       bookmarks: {},     // { "I-1": true, ... }
       revealed: {},      // { "I-1": true, ... }
       viewMode: "single",// "single" | "list" | "study"
@@ -2100,35 +2828,64 @@
 
     function serializeProgress() {
       const answers = QUESTION_BANK.map(item => {
-        const answer = state.answers[item.id];
-        return answer === undefined ? "0" : String(answer + 1);
+        const answer = item.multipleAnswers
+          ? (state.answers[item.id] || state.selections[item.id])
+          : state.answers[item.id];
+        const choices = answer === undefined ? [] : Array.isArray(answer) ? answer : [answer];
+        const mask = choices.reduce((value, choice) => value | (1 << choice), 0);
+        return mask.toString(16);
       }).join("");
       const bookmarks = QUESTION_BANK.map(item => state.bookmarks[item.id] ? "1" : "0").join("");
       const revealed = QUESTION_BANK.map(item => state.revealed[item.id] ? "1" : "0").join("");
+      const submitted = QUESTION_BANK.map(item => state.answers[item.id] !== undefined ? "1" : "0").join("");
       const viewMode = { single: "s", list: "l", study: "t" }[state.viewMode] || "s";
 
-      return `1~${answers}~${bookmarks}~${revealed}~${viewMode}`;
+      return `2~${answers}~${bookmarks}~${revealed}~${submitted}~${viewMode}`;
     }
 
     function deserializeProgress(value) {
-      const [version, answers, bookmarks, revealed, viewMode] = value.split("~");
+      const parts = value.split("~");
+      const version = parts[0];
+      const [answers, bookmarks, revealed] = parts.slice(1, 4);
+      const submitted = version === "1" ? null : parts[4];
+      const viewMode = version === "1" ? parts[4] : parts[5];
       const questionCount = QUESTION_BANK.length;
-      if (version !== "1" || typeof answers !== "string" ||
+      const expectedLength = version === "1" ? LEGACY_QUESTION_COUNT : questionCount;
+      if (!["1", "2"].includes(version) || parts.length !== (version === "1" ? 5 : 6) ||
+          typeof answers !== "string" ||
           typeof bookmarks !== "string" || typeof revealed !== "string" ||
-          answers.length !== questionCount ||
-          bookmarks.length !== questionCount || revealed.length !== questionCount ||
-          !/^[0-4]+$/.test(answers) || !/^[01]+$/.test(bookmarks) ||
-          !/^[01]+$/.test(revealed) || !["s", "l", "t"].includes(viewMode)) {
+          answers.length !== expectedLength ||
+          bookmarks.length !== expectedLength || revealed.length !== expectedLength ||
+          !(version === "1" ? /^[0-4]+$/.test(answers) : /^[0-9a-f]+$/i.test(answers)) ||
+          !/^[01]+$/.test(bookmarks) ||
+          !/^[01]+$/.test(revealed) ||
+          (version === "2" && (typeof submitted !== "string" || submitted.length !== expectedLength || !/^[01]+$/.test(submitted))) ||
+          !["s", "l", "t"].includes(viewMode)) {
         return null;
       }
 
-      const progress = { answers: {}, bookmarks: {}, revealed: {}, viewMode: { s: "single", l: "list", t: "study" }[viewMode] };
-      QUESTION_BANK.forEach((item, index) => {
-        const answer = Number(answers[index]);
-        if (answer > 0) progress.answers[item.id] = answer - 1;
+      const progress = { answers: {}, selections: {}, bookmarks: {}, revealed: {}, viewMode: { s: "single", l: "list", t: "study" }[viewMode] };
+      for (let index = 0; index < expectedLength; index++) {
+        const item = QUESTION_BANK[index];
+        if (!item) return null;
+        if (version === "1") {
+          const legacyAnswer = Number(answers[index]);
+          if (legacyAnswer > 0) progress.answers[item.id] = legacyAnswer - 1;
+        } else {
+          const mask = parseInt(answers[index], 16);
+          const choices = [0, 1, 2, 3].filter(choice => mask & (1 << choice));
+          if (item.multipleAnswers && choices.length) {
+            if (submitted[index] === "1") progress.answers[item.id] = choices;
+            else progress.selections[item.id] = choices;
+          } else if (choices.length) {
+            if (choices.length !== 1) return null;
+            progress.answers[item.id] = choices[0];
+          }
+        }
+
         if (bookmarks[index] === "1") progress.bookmarks[item.id] = true;
         if (revealed[index] === "1") progress.revealed[item.id] = true;
-      });
+      }
 
       return progress;
     }
@@ -2165,7 +2922,14 @@
         const secureAttribute = location.protocol === "https:" ? "; Secure" : "";
         const progress = serializeProgress();
         document.cookie = `${PROGRESS_COOKIE_KEY}=${progress}; Max-Age=${PROGRESS_COOKIE_MAX_AGE}; Path=/; SameSite=Lax${secureAttribute}`;
-        if (readProgressCookie() === progress) return;
+        if (readProgressCookie() === progress) {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (e) {
+            console.warn("Could not remove migrated quiz progress:", e);
+          }
+          return;
+        }
       } catch (e) {
         console.warn("Could not save quiz progress in a cookie:", e);
       }
@@ -2173,6 +2937,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           answers: state.answers,
+          selections: state.selections,
           bookmarks: state.bookmarks,
           revealed: state.revealed,
           viewMode: state.viewMode
@@ -2189,7 +2954,15 @@
       if (state.customOrder && state.customOrder.length === QUESTION_BANK.length) {
         return state.customOrder.map(idx => QUESTION_BANK[idx]);
       }
-      return QUESTION_BANK;
+      const moduleOrder = { I: 0, II: 1, III: 2, IV: 3 };
+      return QUESTION_BANK.slice().sort((a, b) => {
+        const moduleDifference = moduleOrder[a.mod] - moduleOrder[b.mod];
+        if (moduleDifference) return moduleDifference;
+        if (!a.sourceSet && b.sourceSet) return -1;
+        if (a.sourceSet && !b.sourceSet) return 1;
+        if (a.sourceSet !== b.sourceSet) return a.sourceSet - b.sourceSet;
+        return (a.sourceQuestion || a.num) - (b.sourceQuestion || b.num);
+      });
     }
 
     function getFilteredQuestions() {
@@ -2201,14 +2974,16 @@
 
         const userAns = state.answers[item.id];
         const isAnswered = userAns !== undefined;
-        const isCorrect = isAnswered && userAns === item.ans;
+        const isCorrect = isAnswered && isAnswerCorrect(item, userAns);
 
         if (state.statusFilter === "unanswered" && isAnswered) return false;
         if (state.statusFilter === "incorrect" && (!isAnswered || isCorrect)) return false;
         if (state.statusFilter === "bookmarked" && !state.bookmarks[item.id]) return false;
 
         if (qLower) {
-          const idMatch = item.id.toLowerCase().includes(qLower) || `q${item.num}`.includes(qLower);
+          const idMatch = item.id.toLowerCase().includes(qLower) ||
+            `q${item.num}`.includes(qLower) ||
+            (item.sourceSet && `set ${item.sourceSet}`.includes(qLower));
           const textMatch =
             item.q.toLowerCase().includes(qLower) ||
             item.section.toLowerCase().includes(qLower) ||
@@ -2234,7 +3009,32 @@
     // INTERACTION HANDLERS
     // =========================================================================
     function selectOption(qId, optIdx) {
+      const item = QUESTION_BANK.find(question => question.id === qId);
+      if (item && item.multipleAnswers) {
+        const selected = state.selections[qId] || answerIndices(state.answers[qId]);
+        state.selections[qId] = selected.includes(optIdx)
+          ? selected.filter(choice => choice !== optIdx)
+          : [...selected, optIdx].sort((a, b) => a - b);
+        delete state.answers[qId];
+        delete state.revealed[qId];
+        if (!state.selections[qId].length) delete state.selections[qId];
+        saveState();
+        renderAll();
+        return;
+      }
+
       state.answers[qId] = optIdx;
+      state.revealed[qId] = true;
+      saveState();
+      renderAll();
+      maybeShowStarPrompt();
+    }
+
+    function submitMultipleAnswer(qId) {
+      const selected = state.selections[qId];
+      if (!selected || !selected.length) return;
+      state.answers[qId] = selected;
+      delete state.selections[qId];
       state.revealed[qId] = true;
       saveState();
       renderAll();
@@ -2259,6 +3059,7 @@
 
     function clearSingleAnswer(qId) {
       delete state.answers[qId];
+      delete state.selections[qId];
       delete state.revealed[qId];
       saveState();
       renderAll();
@@ -2332,11 +3133,13 @@
     }
 
     function maybeShowStarPrompt() {
-      if (hasShownStarPrompt || Object.keys(state.answers).length < STAR_PROMPT_ANSWER_THRESHOLD) return;
+      const answeredCount = Object.keys(state.answers).length;
+      if (answeredCount < STAR_PROMPT_ANSWER_THRESHOLD ||
+          (lastStarPromptAt > 0 && answeredCount - lastStarPromptAt < STAR_PROMPT_INTERVAL)) return;
 
-      hasShownStarPrompt = true;
+      lastStarPromptAt = answeredCount;
       try {
-        localStorage.setItem(STAR_PROMPT_KEY, "true");
+        localStorage.setItem(STAR_PROMPT_KEY, String(lastStarPromptAt));
       } catch (e) {
         console.warn("Could not save star prompt preference:", e);
       }
@@ -2366,6 +3169,7 @@
 
     function confirmResetProgress() {
       state.answers = {};
+      state.selections = {};
       state.bookmarks = {};
       state.revealed = {};
       state.customOrder = null;
@@ -2392,7 +3196,19 @@
     }
 
     function updateModuleTabs() {
+      const moduleLabels = {
+        ALL: "All Modules",
+        I: "Module I: Complexity & Linear DS",
+        II: "Module II: Trees & BSTs",
+        III: "Module III: Dynamic Programming",
+        IV: "Module IV: Graphs, Tries & Dijkstra"
+      };
       document.querySelectorAll(".mod-tab").forEach(btn => {
+        const module = btn.dataset.mod;
+        const count = module === "ALL"
+          ? QUESTION_BANK.length
+          : QUESTION_BANK.filter(item => item.mod === module).length;
+        btn.textContent = `${moduleLabels[module]} (${count})`;
         if (btn.dataset.mod === state.moduleFilter) {
           btn.className = "mod-tab shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800";
         } else {
@@ -2418,7 +3234,7 @@
       let correctCount = 0;
       answeredIds.forEach(id => {
         const qObj = QUESTION_BANK.find(x => x.id === id);
-        if (qObj && state.answers[id] === qObj.ans) correctCount++;
+        if (qObj && isAnswerCorrect(qObj, state.answers[id])) correctCount++;
       });
       const wrongCount = solvedCount - correctCount;
       const pct = Math.round((solvedCount / total) * 100);
@@ -2431,6 +3247,18 @@
       document.getElementById("statAccuracy").textContent = `(${acc}%)`;
       document.getElementById("statWrong").textContent = wrongCount;
       document.getElementById("statBookmarked").textContent = bmCount;
+    }
+
+    function answerIndices(answer) {
+      if (answer === undefined) return [];
+      return Array.isArray(answer) ? answer : [answer];
+    }
+
+    function isAnswerCorrect(item, answer) {
+      const selected = answerIndices(answer).slice().sort((a, b) => a - b);
+      const expected = answerIndices(item.ans).slice().sort((a, b) => a - b);
+      return selected.length === expected.length &&
+        selected.every((choice, index) => choice === expected[index]);
     }
 
     function renderPalette() {
@@ -2448,11 +3276,17 @@
       paletteEl.innerHTML = filtered.map((item, idx) => {
         const userAns = state.answers[item.id];
         const isAnswered = userAns !== undefined;
-        const isCorrect = isAnswered && userAns === item.ans;
+        const isCorrect = isAnswered && isAnswerCorrect(item, userAns);
         const isSaved = !!state.bookmarks[item.id];
         const isCurrent = state.viewMode === "single" && idx === state.currentIndex;
+        const setColors = {
+          2: "bg-violet-100 dark:bg-violet-950/60 text-violet-800 dark:text-violet-200 border-violet-300 dark:border-violet-800 hover:border-violet-500",
+          3: "bg-cyan-100 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-200 border-cyan-300 dark:border-cyan-800 hover:border-cyan-500",
+          4: "bg-orange-100 dark:bg-orange-950/60 text-orange-800 dark:text-orange-200 border-orange-300 dark:border-orange-800 hover:border-orange-500"
+        };
 
-        let colorClasses = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400";
+        let colorClasses = setColors[item.sourceSet] ||
+          "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400";
         if (isAnswered && isCorrect) {
           colorClasses = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40";
         } else if (isAnswered && !isCorrect) {
@@ -2460,13 +3294,19 @@
         }
 
         const ringClass = isCurrent ? "ring-2 ring-indigo-500 font-extrabold" : "font-semibold";
-        const dotHtml = isSaved ? `<span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-400"></span>` : "";
+        const setDotColors = { 2: "bg-violet-500", 3: "bg-cyan-500", 4: "bg-orange-500" };
+        const sourceDotHtml = item.sourceSet
+          ? `<span aria-hidden="true" class="absolute -bottom-0.5 -left-0.5 w-2 h-2 rounded-full ${setDotColors[item.sourceSet]}"></span>`
+          : "";
+        const bookmarkDotHtml = isSaved ? `<span aria-hidden="true" class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-400"></span>` : "";
+        const numberLabel = item.sourceSet ? `S${item.sourceSet}·${item.sourceQuestion}` : item.id;
 
         return `
-          <button onclick="jumpToFilteredIndex(${idx})" title="${escapeHtml(item.id)}: ${escapeHtml(item.q)}"
+          <button onclick="jumpToFilteredIndex(${idx})" title="${escapeHtml(item.sourceSet ? `Set ${item.sourceSet}, Question ${item.sourceQuestion}` : item.id)}: ${escapeHtml(item.q)}"
             class="relative py-1.5 px-1 rounded-lg text-[11px] border transition ${colorClasses} ${ringClass}">
-            ${item.id}
-            ${dotHtml}
+            ${numberLabel}
+            ${sourceDotHtml}
+            ${bookmarkDotHtml}
           </button>
         `;
       }).join("");
@@ -2475,7 +3315,8 @@
     function buildQuestionCardHtml(item, idx, totalFiltered, isSingleMode) {
       const userAns = state.answers[item.id];
       const isAnswered = userAns !== undefined;
-      const isCorrect = isAnswered && userAns === item.ans;
+      const isCorrect = isAnswered && isAnswerCorrect(item, userAns);
+      const selectedChoices = isAnswered ? answerIndices(userAns) : (state.selections[item.id] || []);
       const isSaved = !!state.bookmarks[item.id];
       const showSolution = state.viewMode === "study" || isAnswered || !!state.revealed[item.id];
       const letters = ["A", "B", "C", "D"];
@@ -2484,21 +3325,27 @@
         let btnStyle = "bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700/80 hover:border-indigo-400 dark:hover:border-indigo-500 text-slate-800 dark:text-slate-200";
         let badgeStyle = "bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600";
         let statusTag = "";
+        const correctChoices = answerIndices(item.ans);
+        const isSelected = selectedChoices.includes(optIdx);
 
         if (showSolution) {
-          if (optIdx === item.ans) {
+          if (correctChoices.includes(optIdx)) {
             btnStyle = "bg-emerald-500/15 border-emerald-500 text-emerald-950 dark:text-emerald-100 ring-1 ring-emerald-500/40";
             badgeStyle = "bg-emerald-600 text-white border-emerald-600";
             statusTag = `<span class="ml-auto shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">Correct Answer</span>`;
-          } else if (isAnswered && optIdx === userAns && userAns !== item.ans) {
+          } else if (isAnswered && isSelected) {
             btnStyle = "bg-rose-500/15 border-rose-500 text-rose-950 dark:text-rose-100";
             badgeStyle = "bg-rose-600 text-white border-rose-600";
             statusTag = `<span class="ml-auto shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white">Your Choice</span>`;
           }
+        } else if (isSelected) {
+          btnStyle = "bg-indigo-500/10 border-indigo-500 text-indigo-900 dark:text-indigo-100";
+          badgeStyle = "bg-indigo-600 text-white border-indigo-600";
         }
 
+        const pressedAttribute = item.multipleAnswers ? `aria-pressed="${isSelected}"` : "";
         return `
-          <button onclick="selectOption('${item.id}', ${optIdx})"
+          <button onclick="selectOption('${item.id}', ${optIdx})" ${pressedAttribute}
             class="w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 group ${btnStyle}">
             <span class="w-7 h-7 rounded-lg border text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 transition ${badgeStyle}">
               ${letters[optIdx]}
@@ -2508,6 +3355,17 @@
           </button>
         `;
       }).join("");
+      const multipleAnswerControls = item.multipleAnswers && !isAnswered ? `
+        <button type="button" onclick="submitMultipleAnswer('${item.id}')" ${selectedChoices.length ? "" : "disabled"}
+          class="mt-3 px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+          Check ${selectedChoices.length ? `${selectedChoices.length} selected answers` : "answers"}
+        </button>
+      ` : "";
+      const questionLabel = item.sourceSet
+        ? `<span class="text-violet-700 dark:text-violet-300 mr-1">Set ${item.sourceSet} · Q${item.sourceQuestion}.</span>`
+        : `<span class="text-indigo-600 dark:text-indigo-400 mr-1">Q${item.num}.</span>`;
+      const answerLabel = item.answerText || answerIndices(item.ans).map(index => letters[index]).join(", ");
+      const selectedAnswerLabel = selectedChoices.map(index => letters[index]).join(", ");
 
       const codeBlockHtml = item.code ? `
         <div class="my-4 rounded-xl bg-slate-950 text-slate-100 border border-slate-800 p-4 overflow-x-auto custom-scrollbar shadow-inner">
@@ -2524,11 +3382,11 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-indigo-200/60 dark:border-slate-700">
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-600 text-white">
-                Verified Answer: ${letters[item.ans]}
+                Verified Answer: ${answerLabel}
               </span>
               ${isAnswered ? (isCorrect
                 ? `<span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">You answered correctly!</span>`
-                : `<span class="text-xs font-bold text-rose-600 dark:text-rose-400">You selected ${letters[userAns]} — review the trace below</span>`
+                : `<span class="text-xs font-bold text-rose-600 dark:text-rose-400">You selected ${selectedAnswerLabel} — review the trace below</span>`
               ) : `<span class="text-xs font-medium text-slate-500 dark:text-slate-400">Study Solution & Worked Trace</span>`}
             </div>
             ${isAnswered ? `<button onclick="clearSingleAnswer('${item.id}')" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 underline">Retry Question</button>` : ""}
@@ -2606,7 +3464,7 @@
 
           <!-- Question Prompt -->
           <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">
-            <span class="text-indigo-600 dark:text-indigo-400 mr-1">Q${item.num}.</span> ${escapeHtml(item.q)}
+            ${questionLabel} ${escapeHtml(item.q)}
           </h3>
 
           ${codeBlockHtml}
@@ -2615,6 +3473,7 @@
           <div class="mt-4 grid grid-cols-1 gap-2.5">
             ${optionsHtml}
           </div>
+          ${multipleAnswerControls}
 
           ${solutionDrawerHtml}
           ${navFooterHtml}
@@ -2676,7 +3535,15 @@
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
       try {
-        hasShownStarPrompt = localStorage.getItem(STAR_PROMPT_KEY) === "true";
+        const savedPromptCount = Number.parseInt(localStorage.getItem(STAR_PROMPT_KEY), 10);
+        if (Number.isFinite(savedPromptCount)) {
+          lastStarPromptAt = savedPromptCount;
+        } else if (localStorage.getItem(LEGACY_STAR_PROMPT_KEY) === "true") {
+          // Existing users have already seen the old one-time prompt. Wait for
+          // ten more answered questions before showing it again.
+          lastStarPromptAt = Object.keys(state.answers).length;
+          localStorage.setItem(STAR_PROMPT_KEY, String(lastStarPromptAt));
+        }
       } catch (e) {
         console.warn("Could not load star prompt preference:", e);
       }

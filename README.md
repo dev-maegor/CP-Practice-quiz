@@ -5,7 +5,7 @@
 ### A focused way to practice competitive programming concepts.
 
 [![Live on GitHub Pages](https://img.shields.io/badge/Live-GitHub%20Pages-2ea44f?style=for-the-badge&logo=github)](https://dev-maegor.github.io/CP-Practice-quiz/)
-[![Questions](https://img.shields.io/badge/Questions-200-6366f1?style=for-the-badge)](#-what-youll-practice)
+[![Questions](https://img.shields.io/badge/Questions-275-6366f1?style=for-the-badge)](#-what-youll-practice)
 [![Course](https://img.shields.io/badge/Course-SCSET--3045-f59e0b?style=for-the-badge)](#-what-youll-practice)
 [![Made by dev-maegor](https://img.shields.io/badge/Made%20by-dev--maegor-181717?style=for-the-badge&logo=github)](https://github.com/dev-maegor)
 
@@ -19,7 +19,7 @@
 
 ## ✨ What you'll find
 
-- **200 multiple-choice questions** across four course modules
+- **275 practice questions** across four course modules, including material from Sets 2, 3, and 4
 - **Three study modes:** Focus Quiz, Practice List, and Study & Notes
 - **Explanations and worked examples** to help you understand each answer
 - **Progress tracking** with accuracy stats, bookmarks, and review filters
@@ -31,10 +31,12 @@
 
 | Module | Topics | Questions |
 | --- | --- | :---: |
-| I | Complexity & Linear Data Structures | 50 |
-| II | Trees & Binary Search Trees | 50 |
-| III | Dynamic Programming | 50 |
-| IV | Graphs, Tries & Dijkstra | 50 |
+| I | Complexity & Linear Data Structures | 80 |
+| II | Trees & Binary Search Trees | 68 |
+| III | Dynamic Programming & Greedy Design | 68 |
+| IV | Graphs & Advanced Structures | 59 |
+
+Questions added from Sets 2, 3, and 4 are marked with distinct colors in the question palette.
 
 ## 🚀 Run it locally
 
