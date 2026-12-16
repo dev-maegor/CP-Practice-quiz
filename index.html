@@ -2052,7 +2052,19 @@
         q: "To support wildcard search search(\"b.d\") where '.' can match any single character in a Trie, which traversal technique is used when encountering '.'?",
         options: ["Binary search across the children array", "Backtracking / DFS branching over all non-null children of the current TrieNode", "Jumping directly to root", "Level-order BFS from the root"],
         ans: 1,
-        id: "IV-32", mod: "IV", modName: "Module IV: Graphs, Tries & Dijkstra", section: "Section C: Trie (Prefix Tree)", num: 32,
+        theory: "Wildcard Trie Search (Recursive Backtracking / DFS):\nWhen querying a pattern containing '.' (wildcard matching any single character) in a Trie, transitions become non-deterministic:\n- Standard character `ch != '.'`: Deterministic O(1) transition to `curr.children[ch]` (return false if null).\n- Wildcard `ch == '.'`: Branch recursively (`dfs(index + 1, child)`) over ALL non-null children of `curr`, returning `true` immediately if any branch matches the suffix `word[index+1..L-1]`.\n- Complexity: O(L) best/no-wildcard case; worst-case O(|Sigma|^k * L) or bounded by total Trie nodes O(N * L) where k is the number of '.' wildcards.",
+        explanation: "Because '.' can stand for any character 'a'..'z' present at the current Trie level, we cannot choose a single child pointer. Instead, `dfs(idx, curr)` branches into every existing non-null child of `curr` and advances `idx + 1` to check the remaining suffix. If `idx == word.length`, we return `curr.isEndOfWord`.\n\nWhy other options fail:\n- Option 0 (Binary search): A Trie's `children[26]` array is indexed directly by character, and '.' matches EVERY non-null child, not one specific target.\n- Option 2 (Jumping to root): Loses the matched prefix before '.' completely.\n- Option 3 (Level-order BFS from root): Searches the entire Trie from depth 0 instead of continuing from the current node `curr` at depth `idx` (and BFS without tracking `curr` explores unrelated prefixes).\n\nPitfall: When `word` ends with '.' (e.g., \"ca.\"), do NOT return `true` just because `curr` has a child—the child itself must satisfy `child.isEndOfWord == true`.",
+        example: "Example 1 — Single Wildcard Branching:\nTrie contains {\"bad\", \"dad\", \"mad\"}. Call `search(\".ad\")`:\n- idx=0, ch='.': `root` has non-null children {'b', 'd', 'm'}.\n- Branch 1 -> child 'b', idx=1 ('a') -> 'a' exists -> idx=2 ('d') -> 'd' exists, `isEndOfWord == true` -> immediately returns `true`!\n\nExample 2 — Wildcard Failing on End-of-Word Check:\nTrie contains ONLY {\"cards\"} (length 5). Call `search(\"ca.\")` (length 3):\n- 'c' -> 'a' -> '.' tries only non-null child 'r'.\n- Now idx = 3 == len(\"ca.\"), checks `node('r').isEndOfWord`, which is `false`!\n- No other children exist at 'a', so returns `false`."
+      },
+      {
+        id: "IV-31", mod: "IV", modName: "Module IV: Graphs, Tries & Dijkstra", section: "Section C: Trie (Prefix Tree)", num: 31,
+        q: "How can a Bitwise Trie (storing 32-bit binary representations from MSB to LSB) find the Maximum XOR of Two Numbers in an Array in O(N) time?",
+        options: ["For each number, greedily try to follow the opposite bit (1 - bit) at every level from bit 31 down to 0 to maximize the XOR result.", "Follow the identical bit (bit) at every level from bit 0 up to 31.", "Count the number of 1 bits in each path.", "Traverse the Trie in inorder."],
+        ans: 0,
+        theory: "MSB-First Bitwise Greedy on a Binary Trie: Because 2^k > sum_{i=0}^{k-1} 2^i = 2^k - 1, maximizing a single higher-order bit k strictly beats any possible gain from all lower bits 0..k-1 combined.\n\n- Representation: Insert every integer as a fixed-length 32-bit binary path (bit 31 down to bit 0) into a 2-ary Trie (children 0 and 1).\n- Complexity: Each insertion and query traverses at most B = 32 levels, yielding O(B * N) = O(N) time and O(B * N) = O(N) space for fixed word size B = 32.\n- Trade-off: Beats the O(N^2) brute-force pairwise check and works even for online queries (adding numbers one by one), though it requires ~32N nodes in the worst case.",
+        explanation: "For each number x, we want a stored y maximizing x ^ y. Walking from MSB (bit 31) down to LSB (bit 0), let b = (x >> i) & 1. To make bit i of (x ^ y) equal to 1, we greedily check if child (1 - b) exists; if it does, we take it and set bit i of the answer to 1. Otherwise, we are forced to take child b (contributing 0 at bit i). Because higher bits dominate lower bits, this greedy choice is globally optimal.\n\nWhy other options fail:\n- Following the identical bit from LSB (bit 0) up to MSB (bit 31) tries to minimize XOR at low bits first, failing completely to maximize the value.\n- Counting 1-bits ignores bit positions (e.g., 1000 ^ 0000 = 8 > 0011 ^ 0000 = 3).\n- Inorder traversal is for sorted BST keys and does not pair complementary bits.",
+        example: "Example 1 — 5-bit Array Trace:\nArray = [3, 10, 5, 25, 2, 8] (5-bit: 3=00011, 10=01010, 5=00101, 25=11001, 2=00010, 8=01000). Insert all into the Trie, then query x = 5 (00101):\n- Bit 4 (0): wants 1 -> exists (path to 25=11001), XOR bit = 1.\n- Bit 3 (0): wants 1 -> exists (25 has 1), XOR bit = 1.\n- Bit 2 (1): wants 0 -> exists (25 has 0), XOR bit = 1.\n- Bit 1 (0): wants 1 -> only 0 exists, forced to 0, XOR bit = 0.\n- Bit 0 (1): wants 0 -> only 1 exists, forced to 1, XOR bit = 0.\nResult: 5 ^ 25 = 00101 ^ 11001 = 11100 = 28 (maximum possible).\n\nExample 2 — MSB Greedy vs. Naive LSB Matching:\nArray = [4 (0100), 3 (0011), 2 (0010)], query x = 4 (0100):\n- MSB-first checks bit 2 (1 -> takes 0), bit 1 (0 -> takes 1), bit 0 (0 -> takes 1), selecting 3 (0011) -> 4 ^ 3 = 7.\n- An LSB-first identical-bit approach matches bit 0 = 0 and selects 2 (4 ^ 2 = 6) or 4 itself (4 ^ 4 = 0), missing 7."
+      },
         q: "When deleting a word from a standard Trie without counters, under what condition can a TrieNode be physically freed/removed during bottom-up recursion?",
         options: ["Always delete every node along the word's path.", "Only if the node has no remaining non-null children AND isEndOfWord is false.", "Only if the node is the root.", "Never; Trie nodes cannot be deleted."],
         ans: 1,
@@ -2853,6 +2865,7 @@
     // STATE MANAGEMENT & BROWSER PERSISTENCE
     // =========================================================================
     const STORAGE_KEY = "scset3045_cp_quiz_state_v1";
+    const NAV_STORAGE_KEY = "scset3045_cp_nav_v1";
     const PROGRESS_COOKIE_KEY = "scset3045_cp_quiz_progress_v1";
     const PROGRESS_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
     const LEGACY_QUESTION_COUNT = 200;
@@ -3005,6 +3018,67 @@
       }
     }
 
+    function saveNavState() {
+      try {
+        const filtered = getFilteredQuestions();
+        const currentItem = filtered[state.currentIndex] || null;
+        localStorage.setItem(NAV_STORAGE_KEY, JSON.stringify({
+          currentIndex: state.currentIndex,
+          currentQuestionId: currentItem ? currentItem.id : null,
+          moduleFilter: state.moduleFilter,
+          statusFilter: state.statusFilter,
+          searchQuery: state.searchQuery,
+          customOrder: state.customOrder
+        }));
+      } catch (e) {
+        console.warn("Could not save navigation state:", e);
+      }
+    }
+
+    function loadNavState() {
+      try {
+        const raw = localStorage.getItem(NAV_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return;
+
+        if (["ALL", "I", "II", "III", "IV"].includes(parsed.moduleFilter)) {
+          state.moduleFilter = parsed.moduleFilter;
+        }
+        if (["all", "unanswered", "incorrect", "bookmarked"].includes(parsed.statusFilter)) {
+          state.statusFilter = parsed.statusFilter;
+        }
+        if (typeof parsed.searchQuery === "string") {
+          state.searchQuery = parsed.searchQuery;
+          const searchEl = document.getElementById("searchInput");
+          if (searchEl) searchEl.value = state.searchQuery;
+        }
+        if (Array.isArray(parsed.customOrder) &&
+            parsed.customOrder.length === QUESTION_BANK.length &&
+            parsed.customOrder.every(idx => Number.isInteger(idx) && idx >= 0 && idx < QUESTION_BANK.length)) {
+          state.customOrder = parsed.customOrder;
+        }
+
+        const filtered = getFilteredQuestions();
+        if (!filtered.length) {
+          state.currentIndex = 0;
+          return;
+        }
+        if (typeof parsed.currentQuestionId === "string") {
+          const matchIdx = filtered.findIndex(item => item.id === parsed.currentQuestionId);
+          if (matchIdx !== -1) {
+            state.currentIndex = matchIdx;
+            return;
+          }
+        }
+        if (Number.isInteger(parsed.currentIndex) && parsed.currentIndex >= 0) {
+          state.currentIndex = Math.min(parsed.currentIndex, filtered.length - 1);
+        }
+      } catch (e) {
+        console.warn("Could not load navigation state:", e);
+      }
+    }
+
     // =========================================================================
     // FILTERING & HELPERS
     // =========================================================================
@@ -3067,6 +3141,14 @@
     // =========================================================================
     // INTERACTION HANDLERS
     // =========================================================================
+    function syncCurrentQuestionIndex(qId) {
+      const filtered = getFilteredQuestions();
+      const idx = filtered.findIndex(item => item.id === qId);
+      if (idx !== -1) state.currentIndex = idx;
+      else if (state.currentIndex >= filtered.length) state.currentIndex = Math.max(0, filtered.length - 1);
+      saveNavState();
+    }
+
     function selectOption(qId, optIdx) {
       const item = QUESTION_BANK.find(question => question.id === qId);
       if (item && item.multipleAnswers) {
@@ -3079,6 +3161,7 @@
         if (!state.selections[qId].length) delete state.selections[qId];
         saveState();
         renderAll();
+        syncCurrentQuestionIndex(qId);
         return;
       }
 
@@ -3086,6 +3169,7 @@
       state.revealed[qId] = true;
       saveState();
       renderAll();
+      syncCurrentQuestionIndex(qId);
       maybeShowStarPrompt();
     }
 
@@ -3097,6 +3181,7 @@
       state.revealed[qId] = true;
       saveState();
       renderAll();
+      syncCurrentQuestionIndex(qId);
       maybeShowStarPrompt();
     }
 
@@ -3104,6 +3189,7 @@
       state.revealed[qId] = !state.revealed[qId];
       saveState();
       renderAll();
+      syncCurrentQuestionIndex(qId);
     }
 
     function toggleBookmark(qId) {
@@ -3114,6 +3200,7 @@
       }
       saveState();
       renderAll();
+      syncCurrentQuestionIndex(qId);
     }
 
     function clearSingleAnswer(qId) {
@@ -3122,18 +3209,31 @@
       delete state.revealed[qId];
       saveState();
       renderAll();
+      syncCurrentQuestionIndex(qId);
+    }
+
+    function scrollToCurrentCard(behavior = "auto") {
+      if (state.viewMode === "single" || state.currentIndex <= 0) return;
+      const filtered = getFilteredQuestions();
+      const targetItem = filtered[state.currentIndex];
+      if (!targetItem) return;
+      const el = document.getElementById(`card-${targetItem.id}`);
+      if (el) el.scrollIntoView({ behavior, block: "start" });
     }
 
     function setViewMode(mode) {
       state.viewMode = mode;
       saveState();
+      saveNavState();
       updateModeButtons();
       renderMainArea();
+      scrollToCurrentCard("auto");
     }
 
     function setModuleFilter(mod) {
       state.moduleFilter = mod;
       state.currentIndex = 0;
+      saveNavState();
       updateModuleTabs();
       renderAll();
     }
@@ -3141,6 +3241,7 @@
     function setStatusFilter(status) {
       state.statusFilter = status;
       state.currentIndex = 0;
+      saveNavState();
       updateStatusButtons();
       renderAll();
     }
@@ -3148,6 +3249,7 @@
     function onSearchInput(val) {
       state.searchQuery = val;
       state.currentIndex = 0;
+      saveNavState();
       renderAll();
     }
 
@@ -3159,11 +3261,13 @@
       }
       state.customOrder = indices;
       state.currentIndex = 0;
+      saveNavState();
       renderAll();
     }
 
     function jumpToFilteredIndex(idx) {
       state.currentIndex = idx;
+      saveNavState();
       maybeShowNewQuestionsNotice(getFilteredQuestions()[idx]);
       if (state.viewMode !== "single") {
         const filtered = getFilteredQuestions();
@@ -3183,6 +3287,7 @@
       const filtered = getFilteredQuestions();
       if (!filtered.length) return;
       state.currentIndex = (state.currentIndex + delta + filtered.length) % filtered.length;
+      saveNavState();
       maybeShowNewQuestionsNotice(filtered[state.currentIndex]);
       renderPalette();
       renderMainArea();
@@ -3468,6 +3573,7 @@
       state.customOrder = null;
       state.currentIndex = 0;
       saveState();
+      saveNavState();
       closeResetModal();
       renderAll();
     }
@@ -3719,7 +3825,7 @@
       ` : "";
 
       return `
-        <article id="card-${item.id}" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm animate-fade-slide">
+        <article id="card-${item.id}" class="scroll-mt-24 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm animate-fade-slide">
           <!-- Card Top Meta -->
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div class="flex flex-wrap items-center gap-2">
@@ -3821,9 +3927,31 @@
       }
     });
 
+    let listScrollTimer = null;
+    window.addEventListener("scroll", () => {
+      if (state.viewMode === "single") return;
+      clearTimeout(listScrollTimer);
+      listScrollTimer = setTimeout(() => {
+        const cards = document.querySelectorAll("#mainContentArea > article[id^='card-']");
+        for (const card of cards) {
+          if (card.getBoundingClientRect().bottom > 110) {
+            const qId = card.id.slice(5);
+            const filtered = getFilteredQuestions();
+            const idx = filtered.findIndex(item => item.id === qId);
+            if (idx !== -1 && idx !== state.currentIndex) {
+              state.currentIndex = idx;
+              saveNavState();
+            }
+            break;
+          }
+        }
+      }, 200);
+    }, { passive: true });
+
     // Initialize Application
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
+      loadNavState();
       loadTimerState();
       if (timerState.running) startTimerTick();
       renderTimer();
@@ -3846,6 +3974,7 @@
       updateModuleTabs();
       updateStatusButtons();
       renderAll();
+      scrollToCurrentCard("auto");
       const isGitHubPages = location.hostname === "dev-maegor.github.io" || location.hostname.endsWith(".github.io");
       if (isGitHubPages) maybeShowNewQuestionsNotice(null, true);
     });
