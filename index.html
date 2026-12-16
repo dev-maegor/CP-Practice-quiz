@@ -305,6 +305,22 @@
       <div class="flex flex-wrap justify-end gap-2.5">
         <button type="button" onclick="closeStarModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition">Maybe later</button>
         <a href="https://github.com/dev-maegor/CP-Practice-quiz" target="_blank" rel="noopener noreferrer" onclick="closeStarModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Star on GitHub</a>
+        <button type="button" onclick="markProjectStarred()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">I have starred</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="newQuestionsModal" role="dialog" aria-modal="true" aria-labelledby="newQuestionsModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl animate-fade-slide">
+      <h3 id="newQuestionsModalTitle" class="text-lg font-bold text-slate-900 dark:text-white mb-2">New questions added</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">New questions from Sets 2, 3, and 4 have been added to the quiz. They appear after the original questions in each module and are marked by color in the question palette.</p>
+      <div class="flex flex-wrap gap-x-4 gap-y-2 mb-5 text-xs text-slate-600 dark:text-slate-300">
+        <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>Set 2</span>
+        <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>Set 3</span>
+        <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>Set 4</span>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeNewQuestionsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Got it</button>
       </div>
     </div>
   </div>
@@ -429,9 +445,9 @@
         code: "i = n\nwhile i > 0:\n    for j = 1 to i:\n        print(j)\n    i = i / 2",
         options: ["O(n log n)", "O(n)", "O(log n)", "O(n^2)"],
         ans: 1,
-        theory: "Convergent Geometric Series: n + n/2 + n/4 + n/8 + ... = 2n = Theta(n).",
-        explanation: "Although there are O(log n) outer iterations, the inner loop shrinks by half every iteration. The sum of work is bounded above by 2n, which is linear O(n).",
-        example: "Dry Run for n = 16:\nInner iterations = 16 + 8 + 4 + 2 + 1 = 31 = 2(16) - 1 = O(n)."
+        theory: "A loop that repeatedly halves its input has logarithmic depth, but the total work across those levels is a geometric series: n + n/2 + n/4 + ... < 2n. The series is Theta(n), not Theta(n log n).",
+        explanation: "The outer loop runs about log2(n) times, but its iterations do not each cost n. The inner loop costs the current value of i, so sum the shrinking costs: n + n/2 + n/4 + ... . This is less than 2n and at least n, giving tight Theta(n) time. The log n count describes the number of levels only.",
+        example: "Dry run for n = 16:\n- i=16: inner loop prints 16 values; then i becomes 8.\n- i=8: prints 8; then i becomes 4.\n- i=4: prints 4; then i becomes 2.\n- i=2: prints 2; then i becomes 1.\n- i=1: prints 1; then i becomes 0 and stops.\nTotal work = 16+8+4+2+1 = 31. The sum is less than 2n (=32), so the work grows linearly even though there are five outer iterations."
       },
       {
         id: "I-12", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Section A: Complexity Analysis & Constraints", num: 12,
@@ -448,9 +464,9 @@
         q: "Searching for a key in a balanced Binary Search Tree (like std::map or TreeMap) of size n takes:",
         options: ["O(1) average", "O(log n) worst-case", "O(n) worst-case", "O(n log n)"],
         ans: 1,
-        theory: "Self-Balancing BST Invariant: Red-Black Trees and AVL Trees maintain height h <= 2 log_2(n + 1).",
-        explanation: "Each comparison eliminates a subtree and moves down 1 level. Since height is strictly O(log n), worst-case search takes O(log n) time.",
-        example: "With n = 1,000,000 keys in std::map, tree height is at most ~40, so finding any key takes <= 40 comparisons."
+        theory: "A self-balancing BST keeps its height proportional to log2(n). At each node, the key comparison chooses the left or right subtree, and the search follows only one root-to-leaf path.",
+        explanation: "The number of comparisons is bounded by the tree height. AVL and red-black balancing prevent the tree from degenerating into a chain, so height is O(log n) even in the worst case. This is a worst-case guarantee; an ordinary, unbalanced BST can instead take O(n).",
+        example: "For n = 1,000,000 keys, log2(n) is about 20. A balanced tree therefore needs only a few dozen comparisons along its search path (the exact height bound depends on the balancing rule). By contrast, a chain-shaped BST could require close to 1,000,000 comparisons."
       },
       {
         id: "I-14", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Section A: Complexity Analysis & Constraints", num: 14,
@@ -466,9 +482,9 @@
         q: "Given T(n) = T(n - 1) + n, what is the asymptotic complexity of T(n)?",
         options: ["Theta(n)", "Theta(n log n)", "Theta(n^2)", "Theta(2^n)"],
         ans: 2,
-        theory: "Arithmetic Progression Summation: Sum of first n natural numbers is n(n + 1)/2.",
-        explanation: "Unrolling T(n) gives n + (n - 1) + (n - 2) + ... + 1 = n(n + 1)/2 = Theta(n^2).",
-        example: "For n = 5: T(5) = 5 + 4 + 3 + 2 + 1 = 15 = 5*6/2 = Theta(n^2)."
+        theory: "Unrolling a recurrence of the form T(n)=T(n-1)+n reveals one unit of work for each size from 1 through n. The sum 1+2+...+n is the arithmetic-series formula n(n+1)/2.",
+        explanation: "Expand repeatedly: T(n)=T(n-1)+n, then T(n-1)=T(n-2)+(n-1), continuing until the base case. This gives n+(n-1)+...+1 plus a constant base cost. The sum is (n^2+n)/2, whose quadratic term dominates as n grows, so T(n)=Theta(n^2).",
+        example: "For n=5, the recurrence adds work 5, then 4, then 3, then 2, then 1 before reaching the base case: 5+4+3+2+1=15. The formula gives 5(6)/2=15. Doubling n roughly quadruples this total, which is the growth pattern of Theta(n^2)."
       },
       {
         id: "I-16", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Section B: Arrays", num: 16,
@@ -549,9 +565,9 @@
         q: "In the \"Aggressive Cows\" / \"Allocate Minimum Pages\" problem solved via Binary Search on Answer, what is the time complexity if the search range is [1, S] and checking feasibility takes O(N)?",
         options: ["O(N log N)", "O(N log S)", "O(S log N)", "O(N * S)"],
         ans: 1,
-        theory: "Binary Search on Answer Complexity = O((Number of Binary Search Steps) * (Cost of Feasibility Check)).",
-        explanation: "A search range of length S takes ceil(log_2 S) iterations. Each iteration executes the O(N) greedy check, yielding O(N log S).",
-        example: "If S = 10^9 (max distance/pages) and N = 10^5: log_2(10^9) ≈ 30 iterations * 10^5 = 3 * 10^6 operations."
+        theory: "Binary search on an answer range is efficient when feasibility changes monotonically as the candidate answer changes. Its total cost is the number of midpoint checks multiplied by the cost of one feasibility check.",
+        explanation: "A range containing values up to S is halved after every check, so it needs O(log S) checks. If each greedy feasibility scan examines N items, one check costs O(N); multiplying the costs gives O(N log S). Sorting, if required by the particular problem, may add a separate O(N log N) preprocessing cost.",
+        example: "Let S=1,000,000,000 and N=100,000. Binary search needs about log2(S) ~= 30 checks. Each check scans the N items, so the search performs roughly 30 * 100,000 = 3,000,000 item inspections. This is O(N log S), plus any one-time preprocessing."
       },
       {
         id: "I-25", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Section B: Arrays", num: 25,
@@ -650,9 +666,9 @@
         q: "What is the time and auxiliary space complexity of merging two sorted singly linked lists of lengths m and n iteratively?",
         options: ["Time: O(m + n), Space: O(m + n)", "Time: O(m * n), Space: O(1)", "Time: O(m + n), Space: O(1)", "Time: O((m + n) log(m + n)), Space: O(1)"],
         ans: 2,
-        theory: "In-Place Pointer Stitching: Reuses existing list nodes via a dummy sentinel head.",
-        explanation: "Each comparison attaches one node to the merged tail, taking at most m + n steps. Only constant pointers (dummy, tail) are used, so auxiliary space is O(1).",
-        example: "L1: 1->4, L2: 2->3:\nDummy -> 1 -> 2 -> 3 -> 4 (4 comparisons = m+n, 0 new heap nodes = O(1) space)."
+        theory: "An in-place merge relinks existing nodes instead of allocating a replacement node for every value. A dummy sentinel gives the result a stable starting point, while a tail pointer marks where the next smaller node should be attached.",
+        explanation: "Compare the two current nodes and append the smaller one, advancing only the list it came from. Each node is selected once, so at most m+n nodes are processed. The algorithm stores only a fixed number of pointers; the returned list reuses the input nodes, giving O(1) auxiliary space (excluding the input and output lists themselves).",
+        example: "Take L1=1->4 and L2=2->3. Compare 1 and 2: attach 1. Compare 4 and 2: attach 2. Compare 4 and 3: attach 3. L2 is now empty, so link the remaining 4. The result is 1->2->3->4 after four node selections, with no new data nodes allocated."
       },
       {
         id: "I-36", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Section C: Linked Lists, Stacks, Queues & Deques", num: 36,
@@ -686,9 +702,9 @@
         q: "Which data structure is best suited for checking balanced parentheses {[()]} in a single pass?",
         options: ["Queue", "Priority Queue", "Stack", "Deque"],
         ans: 2,
-        theory: "LIFO Nesting Matching: The most recently opened delimiter must be the very first one closed.",
-        explanation: "Push opening brackets onto a Stack; on a closing bracket, pop and verify the matching opening bracket in O(n) time.",
-        example: "Input '{[()]}': push '{', push '[', push '(' -> see ')' pops '(', see ']' pops '[', see '}' pops '{' -> empty stack = Valid."
+        theory: "Balanced delimiters are nested in last-in, first-out order: the most recently opened bracket must close before any earlier opening bracket. A stack stores precisely that unresolved nesting order.",
+        explanation: "Scan the string once. Push each opener. For a closer, the stack must be non-empty and its top must be the matching opener; otherwise the prefix is already invalid. Pop a successful match. At the end, the expression is balanced only if the stack is empty. Each character is pushed and popped at most once, so time is O(n) and worst-case auxiliary space is O(n).",
+        example: "For '{[()]}': push '{', then '[' and '('. On ')', pop '('; on ']', pop '['; on '}', pop '{'. The stack is empty at the end, so the brackets are balanced. For '{[(])}', the ']' arrives while '(' is on top; the mismatch proves the string invalid immediately."
       },
       {
         id: "I-40", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Section C: Linked Lists, Stacks, Queues & Deques", num: 40,
@@ -705,9 +721,9 @@
         q: "What is the time complexity of the monotonic stack algorithm in Question 40 for an array of size n?",
         options: ["O(n^2)", "O(n log n)", "O(n)", "O(2^n)"],
         ans: 2,
-        theory: "Amortized Stack Operations: Each index is pushed once and popped at most once.",
-        explanation: "The inner while loop executes at most n pops total across the entire run of the outer loop, making total complexity O(n).",
-        example: "For n = 5, total pushes = 5, total pops = 3 (indices 0, 2, 1). Even in worst case [5,4,3,2,10], total pops = 4 < n."
+        theory: "A monotonic stack may perform several pops during one iteration, but amortized analysis counts each element across the entire run: every index is pushed once and can be popped only once.",
+        explanation: "Although a single iteration's while loop can pop many entries, those entries cannot be popped again later. Across all n iterations there are at most n pushes and n pops, so total stack work is O(n), and the amortized work per element is O(1). This is not O(n^2): the nested loop does not repeat the same pop work for every outer iteration.",
+        example: "For A=[4,5,2,10,8], the algorithm pushes five indices. When 5 arrives it pops 4; when 10 arrives it pops 2 and 5; that is three pops total. In a decreasing array there may be no early pops, but a later large value can pop the whole stack once. Even then, the total number of pops is at most n."
       },
       {
         id: "I-42", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Section C: Linked Lists, Stacks, Queues & Deques", num: 42,
@@ -723,9 +739,9 @@
         q: "In the \"Stock Span\" problem, the span of a stock's price on day i is the maximum number of consecutive days just before day i for which the price was less than or equal to today's price. Which monotonic stack helps solve this in O(n)?",
         options: ["Monotonic increasing stack storing previous smaller elements", "Monotonic decreasing stack storing indices of previous greater elements", "Two queues", "A min-heap"],
         ans: 1,
-        theory: "Previous Greater Element Distance: Span[i] = i - index_of_previous_strictly_greater_element.",
-        explanation: "Pop all stack indices where price[stack.top()] <= price[i]. The remaining top is the nearest day with a strictly greater price.",
-        example: "Prices = [100, 80, 60, 70, 60, 75]:\n- Day 5 (75) pops Day 4 (60) and Day 3 (70); top is Day 1 (80). Span = 5 - 1 = 4 days."
+        theory: "The stock span is the distance back to the nearest earlier day with a strictly greater price, or to the beginning if no such day exists. A decreasing stack of day indices keeps these candidate greater prices in order.",
+        explanation: "For each new price, pop earlier days whose prices are less than or equal to today's price: they cannot be the previous greater day for today or for a later, higher price. The remaining top is the nearest earlier strictly greater price. If its index is j, the span is i-j; if the stack is empty, the span is i+1. Each day is pushed and popped at most once, so the full computation is O(n).",
+        example: "For prices [100,80,60,70,60,75], consider day 5 (75). Pop day 4 (60), then day 3 (70). Day 2 (60) is also below 75, so pop it; day 1 (80) remains as the nearest greater price. With zero-based indices, span=5-1=4 days: days 2 through 5 all have prices <=75."
       },
       {
         id: "I-44", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Section C: Linked Lists, Stacks, Queues & Deques", num: 44,
@@ -750,18 +766,18 @@
         q: "In a circular queue implemented with an array of size N, how is the rear pointer incremented when enqueuing an element?",
         options: ["rear = rear + 1", "rear = (rear + 1) % N", "rear = (rear - 1 + N) % N", "rear = N - 1"],
         ans: 1,
-        theory: "Modular Ring-Buffer Indexing: Wraps index N back to 0.",
-        explanation: "Using (rear + 1) % N wraps around to freed slots at the start of the array without shifting elements.",
-        example: "N = 5, rear = 4: next enqueue sets rear = (4 + 1) % 5 = 0."
+        theory: "A circular queue treats the array indices as positions on a ring. Modulo N maps any incremented index back into the valid range 0 through N-1.",
+        explanation: "After placing an item at rear, advance with (rear+1)%N. For ordinary positions this is just rear+1; when rear is N-1, the modulo wraps it to 0. This reuses empty slots at the front without moving the other queue elements. The queue still needs a separate way to distinguish full from empty, such as a size counter or a reserved slot.",
+        example: "With N=5 and rear=3, the next index is (3+1)%5=4. From rear=4, it becomes (4+1)%5=0. Thus the sequence of indices cycles 0,1,2,3,4,0 rather than ever producing the invalid index 5."
       },
       {
         id: "I-47", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Section C: Linked Lists, Stacks, Queues & Deques", num: 47,
         q: "Which operations does a Deque (Double-Ended Queue) support in O(1) time?",
         options: ["Insertion and deletion at both front and rear", "Random access and arbitrary middle deletion", "Insertion at front and deletion at rear only", "Binary search and insertion at front"],
         ans: 0,
-        theory: "Double-Ended Queue ADT: Generalizes both Stack (LIFO) and Queue (FIFO).",
-        explanation: "A deque supports push_front, pop_front, push_back, and pop_back all in O(1) time.",
-        example: "Used in 0-1 BFS (push_front for weight 0, push_back for weight 1) and Sliding Window Maximum."
+        theory: "A deque (double-ended queue) exposes both ends for insertion and removal. A stack uses one end; a FIFO queue uses one end for insertion and the other for removal; a deque combines both capabilities.",
+        explanation: "The supported constant-time endpoint operations are push_front, pop_front, push_back, and pop_back. This guarantee applies to the ends, not arbitrary positions: finding or removing a middle element generally requires a search or traversal and is not O(1).",
+        example: "Start empty, push_back(2), then push_front(1): the deque is [1,2]. push_back(3) makes [1,2,3]. pop_front returns 1 and pop_back returns 3, leaving [2]. These endpoint operations are also useful in 0-1 BFS and sliding-window algorithms."
       },
       {
         id: "I-48", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Section C: Linked Lists, Stacks, Queues & Deques", num: 48,
@@ -769,9 +785,9 @@
         code: "for each token in expression:\n    if token is operand: output.append(token)\n    else if token == '(':\n        stack.push(token)\n    else if token == ')':\n        while stack.top() != '(':\n            output.append(stack.pop())\n        stack.pop()\n    else:\n        while stack not empty and precedence(stack.top()) >= precedence(token):\n            output.append(stack.pop())\n        stack.push(token)",
         options: ["Evaluates the expression directly", "Converts infix expression to postfix (Reverse Polish Notation)", "Converts infix expression to prefix notation", "Checks for syntax errors only"],
         ans: 1,
-        theory: "Dijkstra's Shunting-Yard Algorithm: Uses an operator stack to reorder operators according to precedence and parentheses.",
-        explanation: "Operands pass straight to output while operators wait on the stack until lower-or-equal precedence operators flush them out, producing Postfix (RPN).",
-        example: "Infix 'A + B * C':\n- Output 'A', push '+', output 'B', push '*' (higher prec), output 'C' -> flush stack -> 'A B C * +'."
+        theory: "The shunting-yard method converts infix notation (operators between operands) to postfix notation using an output sequence and an operator stack. Postfix places each operator after its operands, so evaluation no longer needs parentheses or precedence rules.",
+        explanation: "Operands go directly to output. An opening parenthesis marks a boundary; a closing parenthesis pops operators until that opener. For an incoming operator, pop operators of higher or equal precedence before pushing it, then flush the remaining operators at the end. The equal-precedence rule is correct for the left-associative operators listed here; exponentiation would need a different associativity check.",
+        example: "Convert A+B*C: output A, push +, output B. Since * has higher precedence than +, push *; output C. At the end pop * then +, producing A B C * +. For A*B+C, the incoming + first pops *, producing A B * C +, preserving the intended grouping."
       },
       {
         id: "I-49", mod: "I", modName: "Module I: Complexity & Linear DS", section: "Section C: Linked Lists, Stacks, Queues & Deques", num: 49,
@@ -809,18 +825,18 @@
         q: "Which data structure is used to implement an iterative Preorder traversal of a binary tree without recursion?",
         options: ["Queue", "Stack", "Min-Heap", "Hash Set"],
         ans: 1,
-        theory: "Simulating Call Stack with Explicit Stack: DFS traversals rely on LIFO backtracking.",
-        explanation: "Replacing the recursive call stack requires an explicit Stack to remember pending right/left subtrees.",
-        example: "Push root -> loop: pop node, process it, push right child, push left child."
+        theory: "Preorder is a depth-first traversal with the order Root, Left, Right. Recursion normally stores unfinished work in the program's call stack; an iterative traversal stores pending nodes in an explicit LIFO stack instead.",
+        explanation: "Pop a node, visit it immediately, then push its children. Because the stack is last-in, first-out, push the right child before the left child so the left child is processed next. Each node is pushed and popped once, giving O(n) time and O(h) auxiliary stack space for a tree of height h (O(n) in the worst case).",
+        example: "For root 1 with children 2 and 3, push 1. Pop and visit 1; push 3, then 2. The next pop is 2, so its subtree is completed before 3. The visit order starts 1,2,3, matching Root-Left-Right preorder."
       },
       {
         id: "II-3", mod: "II", modName: "Module II: Trees & BSTs", section: "Section A: DFS & BFS Traversals", num: 3,
         q: "In an iterative Preorder traversal using a stack, in what order must the children of the popped node be pushed onto the stack so that the left subtree is processed before the right subtree?",
         options: ["Left child first, then right child", "Right child first, then left child", "Both simultaneously", "Order does not matter"],
         ans: 1,
-        theory: "LIFO Reversal Property: Last-In, First-Out means the child pushed second is popped first.",
-        explanation: "To pop and visit node.left before node.right, we must push node.right first and node.left second.",
-        example: "Pop 1: push right (3), then push left (2). Stack top is now 2, so 2 is popped next!"
+        theory: "A stack removes the most recently pushed item first. Therefore, the order used to push siblings must be the reverse of the order in which they should be visited.",
+        explanation: "Preorder requires the left subtree before the right subtree. Push the right child first, then the left child; the left child is now on top and will be popped first. If the pushes are reversed, the traversal becomes Root-Right-Left instead.",
+        example: "At node 1, push right child 3, then left child 2. The stack's top is 2, so the next iteration visits 2. After its subtree is processed, 3 remains pending. This preserves the recursive preorder order Root, Left, Right."
       },
       {
         id: "II-4", mod: "II", modName: "Module II: Trees & BSTs", section: "Section A: DFS & BFS Traversals", num: 4,
@@ -846,9 +862,9 @@
         q: "What is the worst-case auxiliary space complexity of standard recursive DFS on a skewed binary tree with N nodes?",
         options: ["O(1)", "O(log N)", "O(N)", "O(N^2)"],
         ans: 2,
-        theory: "DFS Space Complexity = O(H), where H is the height of the tree.",
-        explanation: "A completely skewed binary tree (linked-list shape) has height H = N, creating N nested recursion stack frames = O(N).",
-        example: "Tree 1 -> 2 -> 3 -> 4 -> 5 (all right children): DFS recursion stack reaches depth 5 = N."
+        theory: "Recursive DFS uses one active call frame per node on the current root-to-node path. Its auxiliary stack space is proportional to tree height H, rather than always being logarithmic.",
+        explanation: "A skewed tree has only one child at each level, so its height is N (up to the convention of counting edges versus nodes). A traversal down that chain keeps N calls active before returning, requiring O(N) stack space. A balanced tree has height O(log N), but the question asks for the skewed worst case.",
+        example: "For 1->2->3->4->5 with every child on the right, recursive DFS enters visit(1), visit(2), visit(3), visit(4), visit(5) before any of those calls can finish. Five frames are simultaneously active; doubling the chain length doubles the maximum stack depth."
       },
       {
         id: "II-7", mod: "II", modName: "Module II: Trees & BSTs", section: "Section A: DFS & BFS Traversals", num: 7,
@@ -864,9 +880,9 @@
         q: "In an N-ary tree, what is the standard sequence of operations for a Postorder traversal?",
         options: ["Visit root, then recursively visit children from left to right", "Recursively visit children from left to right, then visit root", "Recursively visit children from right to left, then visit root", "Visit root, then visit children in level-order"],
         ans: 1,
-        theory: "N-ary Postorder Definition: All subtrees from child_0 to child_{k-1} are visited before the parent root.",
-        explanation: "Generalizing binary postorder (Left, Right, Root) to k children gives (Child_1, Child_2, ..., Child_k, Root).",
-        example: "Root 1 with children [3, 2, 4] (where 3 has [5, 6]): Postorder visits 5, 6, 3, 2, 4, 1."
+        theory: "Postorder visits a node only after all of its children have been traversed. In an N-ary tree, apply the same rule to every child in the defined order: child subtrees first, parent last.",
+        explanation: "For each node, recursively finish child 1, then child 2, continuing left-to-right through all children; emit the node after those recursive calls return. This is useful when a parent depends on results from its descendants, such as deleting a tree or computing subtree summaries.",
+        example: "Let root 1 have children [3,2,4], and let 3 have children [5,6]. Visit 5, then 6, then emit 3; next emit 2, then 4; finally emit 1. The sequence is 5,6,3,2,4,1. Notice that each parent appears after every node below it."
       },
       {
         id: "II-9", mod: "II", modName: "Module II: Trees & BSTs", section: "Section A: DFS & BFS Traversals", num: 9,
@@ -874,9 +890,9 @@
         code: "stack.push(root)\nwhile stack is not empty:\n    node = stack.pop()\n    result.append(node.val)\n    for child in node.children (from left to right):\n        stack.push(child)\nreturn reverse(result)",
         options: ["Preorder traversal", "Level-order traversal", "Postorder traversal", "Reverse level-order traversal"],
         ans: 2,
-        theory: "Modified Preorder Reversal Trick: Reversing (Root -> Right -> Left) produces (Left -> Right -> Root) = Postorder.",
-        explanation: "Pushing children left-to-right causes right children to be popped first, generating Root-Right-Left order. Reversing that list yields exact Postorder.",
-        example: "Root 1, children [2, 3]: result collects [1, 3, 2]. Reversing gives [2, 3, 1] (Postorder!)."
+        theory: "A stack is LIFO, so pushing children left-to-right visits them right-to-left. This produces a root-first reverse ordering; reversing the completed sequence turns it into postorder.",
+        explanation: "The loop records the root before its descendants. Since each child is pushed in left-to-right order, the rightmost child is popped first, so the collected order is root, right-to-left subtrees. Reversing the result places descendants before the root and restores left-to-right child order, yielding postorder. The final reverse is essential.",
+        example: "For root 1 with children [2,3], push 2 then 3. The stack pops 3 first, so result becomes [1,3,2]. Reverse it to get [2,3,1]: both children precede 1, and their original left-to-right order is restored."
       },
       {
         id: "II-10", mod: "II", modName: "Module II: Trees & BSTs", section: "Section A: DFS & BFS Traversals", num: 10,
@@ -893,9 +909,9 @@
         code: "function f(node):\n    if node == null: return 0\n    return 1 + max(f(node.left), f(node.right))",
         options: ["Total number of nodes", "Number of leaf nodes", "Maximum depth (height in terms of node count)", "Diameter of the tree"],
         ans: 2,
-        theory: "Recursive Height Recurrence: Height(node) = 1 + max(Height(left), Height(right)), with Height(null) = 0.",
-        explanation: "Adding 1 counts the current node along the longest root-to-leaf path, returning the maximum depth in node count.",
-        example: "Leaf node returns 1 + max(0, 0) = 1. Its parent returns 1 + max(1, 0) = 2."
+        theory: "The recurrence computes height measured in nodes: an empty subtree has height 0, and a non-empty node contributes one plus the larger child height. The max selects the longer root-to-leaf path.",
+        explanation: "Both recursive calls find the heights of the left and right subtrees. Taking their maximum ignores the shorter branch; adding 1 counts the current node. This returns maximum depth in node count, not total nodes, leaf count, or diameter. Every node is visited once, so the traversal takes O(N) time and uses O(H) call-stack space.",
+        example: "For a leaf, both child calls return 0, so its height is 1+max(0,0)=1. If that leaf is the left child of another node, the parent returns 1+max(1,0)=2. Along a chain of five nodes, the return values rise 1,2,3,4,5; the root's result is the maximum depth."
       },
       {
         id: "II-12", mod: "II", modName: "Module II: Trees & BSTs", section: "Section B: Structural Properties & Advanced Traversals", num: 12,
@@ -2804,9 +2820,13 @@
     const LEGACY_QUESTION_COUNT = 200;
     const STAR_PROMPT_KEY = "scset3045_cp_star_prompted_v2";
     const LEGACY_STAR_PROMPT_KEY = "scset3045_cp_star_prompted_v1";
+    const STARRED_PROJECT_KEY = "scset3045_cp_starred_project_v1";
+    const NEW_QUESTIONS_NOTICE_KEY = "scset3045_cp_new_questions_notice_v1";
     const STAR_PROMPT_ANSWER_THRESHOLD = 5;
     const STAR_PROMPT_INTERVAL = 10;
     let lastStarPromptAt = 0;
+    let hasStarredProject = false;
+    let hasSeenNewQuestionsNotice = false;
     let state = {
       answers: {},       // { "I-1": 2, ... }
       selections: {},    // Pending selections for multiple-answer questions
@@ -3105,6 +3125,7 @@
 
     function jumpToFilteredIndex(idx) {
       state.currentIndex = idx;
+      maybeShowNewQuestionsNotice(getFilteredQuestions()[idx]);
       if (state.viewMode !== "single") {
         const filtered = getFilteredQuestions();
         const targetItem = filtered[idx];
@@ -3123,6 +3144,7 @@
       const filtered = getFilteredQuestions();
       if (!filtered.length) return;
       state.currentIndex = (state.currentIndex + delta + filtered.length) % filtered.length;
+      maybeShowNewQuestionsNotice(filtered[state.currentIndex]);
       renderPalette();
       renderMainArea();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3134,7 +3156,7 @@
 
     function maybeShowStarPrompt() {
       const answeredCount = Object.keys(state.answers).length;
-      if (answeredCount < STAR_PROMPT_ANSWER_THRESHOLD ||
+      if (hasStarredProject || answeredCount < STAR_PROMPT_ANSWER_THRESHOLD ||
           (lastStarPromptAt > 0 && answeredCount - lastStarPromptAt < STAR_PROMPT_INTERVAL)) return;
 
       lastStarPromptAt = answeredCount;
@@ -3151,6 +3173,35 @@
 
     function closeStarModal() {
       const modal = document.getElementById("starModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function markProjectStarred() {
+      hasStarredProject = true;
+      try {
+        localStorage.setItem(STARRED_PROJECT_KEY, "true");
+      } catch (e) {
+        console.warn("Could not save starred-project preference:", e);
+      }
+      closeStarModal();
+    }
+
+    function maybeShowNewQuestionsNotice(item, firstHostedVisit = false) {
+      if (hasSeenNewQuestionsNotice || (!firstHostedVisit && !item?.sourceSet)) return;
+      hasSeenNewQuestionsNotice = true;
+      try {
+        localStorage.setItem(NEW_QUESTIONS_NOTICE_KEY, "true");
+      } catch (e) {
+        console.warn("Could not save new-questions notice preference:", e);
+      }
+      const modal = document.getElementById("newQuestionsModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeNewQuestionsModal() {
+      const modal = document.getElementById("newQuestionsModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     }
@@ -3535,6 +3586,8 @@
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
       try {
+        hasStarredProject = localStorage.getItem(STARRED_PROJECT_KEY) === "true";
+        hasSeenNewQuestionsNotice = localStorage.getItem(NEW_QUESTIONS_NOTICE_KEY) === "true";
         const savedPromptCount = Number.parseInt(localStorage.getItem(STAR_PROMPT_KEY), 10);
         if (Number.isFinite(savedPromptCount)) {
           lastStarPromptAt = savedPromptCount;
@@ -3551,6 +3604,9 @@
       updateModuleTabs();
       updateStatusButtons();
       renderAll();
+      maybeShowNewQuestionsNotice(getFilteredQuestions()[state.currentIndex]);
+      const isGitHubPages = location.hostname === "dev-maegor.github.io" || location.hostname.endsWith(".github.io");
+      if (isGitHubPages) maybeShowNewQuestionsNotice(null, true);
     });
   </script>
 </body>
